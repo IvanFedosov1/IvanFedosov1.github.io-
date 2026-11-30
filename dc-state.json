@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-11-30T09:19:21.133Z",
+  "updatedAt": "2026-11-30T09:19:26.931Z",
   "activeDate": "2026-11-30",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
     "level": 5,
-    "xp": 189,
+    "xp": 212,
     "hp": 140,
-    "tflops": 248,
+    "tflops": 260,
     "sp": 1,
     "upgrades": {
       "up_k8s": 1,
@@ -53,7 +53,7 @@
       "rel_vt100": 1,
       "rel_satoshi": 2,
       "rel_apollo": 1,
-      "rel_cherry": 1
+      "rel_cherry": 2
     },
     "bonusMegaprojectMinutes": 0,
     "claimedMegaprojects": [
@@ -67,7 +67,7 @@
       "mp_orbital": 0,
       "mp_dyson": 0,
       "mp_diesel": 300,
-      "mp_fiber": 300,
+      "mp_fiber": 330,
       "mp_hydro_tower": 0,
       "mp_solar": 0,
       "mp_radar": 0,
@@ -136,7 +136,7 @@
       "difficulty": "easy",
       "habitDir": "pos",
       "note": "",
-      "posCount": 1,
+      "posCount": 2,
       "negCount": 0,
       "completedDates": [],
       "minutes": 30,
@@ -654,6 +654,19 @@
       "tflops": 38,
       "direction": "pos",
       "time": "11:54"
+    },
+    {
+      "id": "ev_1796030364703_6vsq",
+      "date": "2026-11-30",
+      "taskId": "t_hab_30",
+      "title": "Спринт 30 мин",
+      "category": "code",
+      "difficulty": "easy",
+      "minutes": 30,
+      "xp": 23,
+      "tflops": 12,
+      "direction": "pos",
+      "time": "12:19"
     }
   ]
 }
