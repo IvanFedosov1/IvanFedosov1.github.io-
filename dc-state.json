@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T09:17:13.684Z",
+  "updatedAt": "2026-12-01T09:17:40.192Z",
   "activeDate": "2026-12-01",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -215,25 +215,6 @@
         }
       ],
       "checklistResetDaily": true,
-      "checklistDoneByDate": {}
-    },
-    {
-      "id": "t_day_plan",
-      "type": "daily",
-      "title": "Утренний стендап и план деплоя на день",
-      "category": "work",
-      "difficulty": "trivial",
-      "schedule": "everyday",
-      "note": "Выбрать 3 главные задачи дня",
-      "completedDates": [
-        "2026-11-11"
-      ],
-      "posCount": 0,
-      "negCount": 0,
-      "minutes": 10,
-      "completedDate": null,
-      "checklist": [],
-      "checklistResetDaily": false,
       "checklistDoneByDate": {}
     },
     {
