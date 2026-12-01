@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-01T09:17:06.204Z",
-  "activeDate": "2026-12-02",
+  "updatedAt": "2026-12-01T09:17:13.684Z",
+  "activeDate": "2026-12-01",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
@@ -215,12 +215,7 @@
         }
       ],
       "checklistResetDaily": true,
-      "checklistDoneByDate": {
-        "2026-12-01": [
-          "chk_1794477641419_ut9",
-          "chk_1794477645195_zoj"
-        ]
-      }
+      "checklistDoneByDate": {}
     },
     {
       "id": "t_day_plan",
