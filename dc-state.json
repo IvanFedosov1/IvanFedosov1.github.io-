@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T09:47:20.389Z",
+  "updatedAt": "2026-12-01T09:47:22.711Z",
   "activeDate": "2026-12-01",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -7,7 +7,7 @@
     "level": 5,
     "xp": 264,
     "hp": 140,
-    "tflops": 241,
+    "tflops": 72,
     "sp": 1,
     "upgrades": {
       "up_k8s": 1,
@@ -15,7 +15,7 @@
       "up_cron": 1,
       "up_ln2": 1,
       "up_tier5": 1,
-      "up_audit": 1
+      "up_audit": 3
     },
     "skills": [
       "sk_root",
