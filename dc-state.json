@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T05:37:28.102Z",
+  "updatedAt": "2026-12-01T05:38:00.339Z",
   "activeDate": "2026-12-01",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -196,12 +196,12 @@
         {
           "id": "chk_1794477641419_ut9",
           "text": "Спринт 1",
-          "done": true
+          "done": false
         },
         {
           "id": "chk_1794477645195_zoj",
           "text": "Спринт 2",
-          "done": true
+          "done": false
         }
       ]
     },
