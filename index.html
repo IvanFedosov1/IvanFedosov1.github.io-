@@ -28,6 +28,7 @@
       --purple: #A855F7;
       --red: #F85149;
       --radius: 14px;
+      --shell-max-width: 960px;
     }
 
     * {
@@ -68,7 +69,7 @@
     }
 
     .app-shell {
-      max-width: 960px;
+      max-width: var(--shell-max-width, 960px);
       margin: 0 auto;
       padding: 14px 16px;
     }
@@ -1145,7 +1146,7 @@
     }
 
     .bottom-nav-inner {
-      max-width: 960px;
+      max-width: var(--shell-max-width, 960px);
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -1379,8 +1380,11 @@
           <button type="button" onclick="openCategoryModal()" class="btn-small mono" style="border-style: dashed; color: var(--cyan); border-color: rgba(56,189,248,0.45);" title="Создать или настроить свои категории ЦОД">+ Категория</button>
         </div>
 
-        <div style="display: flex; gap: 8px; align-items: center;">
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
           <span style="font-size: 11px; color: var(--muted);">💡 Перетаскивай карточки за ⠿ или редактируй через ✎</span>
+          <button type="button" id="quickShellWidthBtn" onclick="cycleShellWidthPreset()" class="btn-small mono" title="Переключить ширину рабочей области для монитора">
+            ↔ Ширина: 960px
+          </button>
           <button type="button" onclick="openTaskModal()" class="btn-primary" style="padding: 7px 14px; font-size: 12px;">
             + Добавить задание
           </button>
@@ -1786,6 +1790,32 @@
               <span>🔊 Звуковые сигналы при деплое и получении уровня</span>
               <input type="checkbox" id="settingsSoundToggle" onchange="toggleSoundSetting(this.checked)" checked />
             </label>
+          </div>
+        </div>
+
+        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <div>
+              <strong style="font-size: 13px; color: #fff;">🖥️ Ширина рабочей области (для монитора)</strong>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">
+                Настройка сохраняется локально для текущего браузера и не влияет на отображение с телефона
+              </div>
+            </div>
+            <span id="settingsWidthReadout" class="badge badge-cyan mono" style="font-size: 12px;">960px</span>
+          </div>
+
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;">
+            <button type="button" onclick="setShellWidth('960', true)" data-width="960" class="width-preset-btn btn-small mono active">960px (Компакт)</button>
+            <button type="button" onclick="setShellWidth('1320', true)" data-width="1320" class="width-preset-btn btn-small mono">1320px (Ноутбук)</button>
+            <button type="button" onclick="setShellWidth('1640', true)" data-width="1640" class="width-preset-btn btn-small mono">1640px (Монитор 2K)</button>
+            <button type="button" onclick="setShellWidth('1960', true)" data-width="1960" class="width-preset-btn btn-small mono">1960px (Широкий)</button>
+            <button type="button" onclick="setShellWidth('full', true)" data-width="full" class="width-preset-btn btn-small mono">96% (На весь экран)</button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="mono" style="font-size: 11px; color: var(--muted);">900px</span>
+            <input type="range" id="settingsWidthSlider" min="900" max="2400" step="20" value="960" oninput="setShellWidth(this.value, false)" style="flex: 1; accent-color: var(--cyan); cursor: pointer;" />
+            <span class="mono" style="font-size: 11px; color: var(--muted);">2400px</span>
           </div>
         </div>
       </div>
@@ -6358,8 +6388,70 @@
       }, 1800);
     }
 
+    const LAYOUT_WIDTH_KEY = 'dc_habitica_shell_width_v1';
+    const SHELL_WIDTH_PRESETS = ['960', '1320', '1640', 'full'];
+
+    function setShellWidth(val, notify = false) {
+      const strVal = String(val || '960');
+      let cssVal = '960px';
+      let label = '960px';
+      let numericPx = 960;
+
+      if (strVal === 'full' || strVal === '96%') {
+        cssVal = '96%';
+        label = '96%';
+        numericPx = 2400;
+      } else {
+        numericPx = Math.max(900, Math.min(2400, parseInt(strVal, 10) || 960));
+        cssVal = numericPx + 'px';
+        label = numericPx + 'px';
+      }
+
+      document.documentElement.style.setProperty('--shell-max-width', cssVal);
+      try {
+        localStorage.setItem(LAYOUT_WIDTH_KEY, strVal === '96%' ? 'full' : String(strVal === 'full' ? 'full' : numericPx));
+      } catch (e) {}
+
+      const quickBtn = document.getElementById('quickShellWidthBtn');
+      if (quickBtn) quickBtn.textContent = `↔ Ширина: ${label}`;
+
+      const readout = document.getElementById('settingsWidthReadout');
+      if (readout) readout.textContent = strVal === 'full' ? '96% (Весь экран)' : label;
+
+      const slider = document.getElementById('settingsWidthSlider');
+      if (slider) slider.value = String(numericPx);
+
+      const normalizedKey = (strVal === 'full' || strVal === '96%') ? 'full' : String(numericPx);
+      document.querySelectorAll('.width-preset-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-width') === normalizedKey);
+      });
+
+      if (notify) {
+        showToast(`Ширина колонок: ${strVal === 'full' ? '96% (На весь экран)' : label}`);
+      }
+    }
+
+    function cycleShellWidthPreset() {
+      let current = '960';
+      try {
+        current = localStorage.getItem(LAYOUT_WIDTH_KEY) || '960';
+      } catch (e) {}
+      const idx = SHELL_WIDTH_PRESETS.indexOf(current);
+      const next = SHELL_WIDTH_PRESETS[(idx + 1) % SHELL_WIDTH_PRESETS.length];
+      setShellWidth(next, true);
+    }
+
+    function initShellWidth() {
+      let saved = '960';
+      try {
+        saved = localStorage.getItem(LAYOUT_WIDTH_KEY) || '960';
+      } catch (e) {}
+      setShellWidth(saved, false);
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      initShellWidth();
       loadCloudConfig();
       populateCloudInputs();
       switchTab('tasks');
