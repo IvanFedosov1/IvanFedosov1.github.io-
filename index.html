@@ -1962,12 +1962,23 @@
           <input id="tmNote" type="text" placeholder="Например: Без телефона и мессенджеров" class="input-box" />
         </div>
 
-        <!-- NEW: CHECKLIST / SUBTASKS EDITOR -->
+      <!-- NEW: CHECKLIST / SUBTASKS EDITOR -->
         <div style="background: var(--bg); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 10px 12px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
             <label for="tmNewSubtaskInput" class="field-label" style="margin-bottom: 0;">☑️ Чек-лист / Подзадачи (необязательно)</label>
             <span id="tmChecklistCountBadge" class="badge mono" style="font-size: 10px;">0 п.</span>
           </div>
+
+          <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text); margin-bottom: 8px; padding: 7px 9px; background: var(--card); border: 1px solid var(--border-subtle); border-radius: 8px; cursor: pointer;">
+            <input type="checkbox" id="tmChecklistResetDaily" style="margin-top: 2px;" onchange="onChecklistResetModeChange()" />
+            <span>
+              <b style="color: var(--cyan);">🔄 Сбрасывать прогресс чек-листа каждый день</b>
+              <div id="tmChecklistModeHint" style="font-size: 11px; color: var(--muted); margin-top: 2px;">
+                Накопительный режим: отмеченные пункты переносятся на все дни.
+              </div>
+            </span>
+          </label>
+
           <div style="display: flex; gap: 6px; margin-bottom: 8px;">
             <input id="tmNewSubtaskInput" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();addModalChecklistItem();}" placeholder="Добавить пункт чек-листа и нажать +..." class="input-box" style="padding: 7px 10px; font-size: 12px;" />
             <button type="button" onclick="addModalChecklistItem()" class="btn-secondary mono" style="padding: 7px 12px; font-size: 13px;">+ Пункт</button>
@@ -2552,6 +2563,16 @@
       return doneDate === dateIso;
     }
 
+    function isSubtaskDoneOnDate(task, sub, dateIso = appState.activeDate) {
+      if (!task || !sub) return false;
+      if (task.checklistResetDaily) {
+        const map = task.checklistDoneByDate;
+        const list = (map && Array.isArray(map[dateIso])) ? map[dateIso] : [];
+        return list.includes(sub.id);
+      }
+      return Boolean(sub.done);
+    }
+
     const TECH_TREE_SPEC = [
       {
         branchTitle: '🖥 Вычислительное Ядро',
@@ -2829,12 +2850,24 @@
             })).filter(item => item.text.length > 0)
           : [];
 
+        const checklistResetDaily = Boolean(t.checklistResetDaily);
+        const checklistDoneByDate = {};
+        if (t.checklistDoneByDate && typeof t.checklistDoneByDate === 'object') {
+          Object.entries(t.checklistDoneByDate).forEach(([dk, ids]) => {
+            if (Array.isArray(ids) && ids.length > 0) {
+              checklistDoneByDate[dk] = ids.map(String);
+            }
+          });
+        }
+
         return {
           ...t,
           minutes,
           completedDates,
           completedDate,
-          checklist
+          checklist,
+          checklistResetDaily,
+          checklistDoneByDate
         };
       });
     }
@@ -3109,7 +3142,7 @@
 
       // Bonus for completed checklist items inside the task
       if (taskObj && Array.isArray(taskObj.checklist) && taskObj.checklist.length > 0) {
-        const doneSubCount = taskObj.checklist.filter(c => c.done).length;
+        const doneSubCount = taskObj.checklist.filter(c => isSubtaskDoneOnDate(taskObj, c, appState.activeDate)).length;
         if (doneSubCount > 0) {
           const perSubXp = hasSkill('sk_b3a') ? 6 : 2;
           const perSubTf = hasSkill('sk_b3a') ? 3 : 1;
@@ -3326,13 +3359,33 @@
     }
 
     // Toggle a checklist sub-item directly on the task card
-    function toggleTaskSubtask(taskId, subId) {
+    function toggleTaskSubtask(taskId, subId, dateIso = appState.activeDate) {
       const task = appState.tasks.find(t => t.id === taskId);
       if (!task || !Array.isArray(task.checklist)) return;
       const sub = task.checklist.find(c => c.id === subId);
       if (!sub) return;
-      sub.done = !sub.done;
-      if (sub.done) playTone('plus');
+
+      let nowDone = false;
+      if (task.checklistResetDaily) {
+        if (!task.checklistDoneByDate || typeof task.checklistDoneByDate !== 'object') {
+          task.checklistDoneByDate = {};
+        }
+        const list = Array.isArray(task.checklistDoneByDate[dateIso]) ? task.checklistDoneByDate[dateIso] : [];
+        if (list.includes(subId)) {
+          const next = list.filter(id => id !== subId);
+          if (next.length > 0) task.checklistDoneByDate[dateIso] = next;
+          else delete task.checklistDoneByDate[dateIso];
+          nowDone = false;
+        } else {
+          task.checklistDoneByDate[dateIso] = [...list, subId];
+          nowDone = true;
+        }
+      } else {
+        sub.done = !sub.done;
+        nowDone = sub.done;
+      }
+
+      if (nowDone) playTone('plus');
       saveState();
       renderTasksBoard();
     }
@@ -3717,11 +3770,29 @@
       }
     }
 
+    let checklistModeTouched = false;
+
+    function updateChecklistModeHintUI() {
+      const cb = document.getElementById('tmChecklistResetDaily');
+      const hint = document.getElementById('tmChecklistModeHint');
+      if (!cb || !hint) return;
+      hint.textContent = cb.checked
+        ? 'Режим дня: прогресс чек-листа привязан к выбранной дате и каждый новый день начинается с нуля.'
+        : 'Накопительный режим: отмеченные пункты переносятся на все дни.';
+    }
+
+    function onChecklistResetModeChange() {
+      checklistModeTouched = true;
+      updateChecklistModeHintUI();
+    }
+
     function openTaskModal(defaultType = 'habit', editId = null) {
       editingTaskId = editId || null;
+      checklistModeTouched = false;
       const headerEl = document.getElementById('taskModalHeader');
       const delBtn = document.getElementById('tmDeleteBtn');
       const saveBtn = document.getElementById('tmSaveBtn');
+      const resetCb = document.getElementById('tmChecklistResetDaily');
       document.getElementById('tmNewSubtaskInput').value = '';
 
       if (editingTaskId) {
@@ -3743,8 +3814,15 @@
         document.getElementById('tmNote').value = task.note || '';
         setModalMinutesFields(getTaskMinutes(task));
 
+        if (resetCb) resetCb.checked = Boolean(task.checklistResetDaily);
+        updateChecklistModeHintUI();
+
         modalChecklistDraft = Array.isArray(task.checklist)
-          ? task.checklist.map(c => ({ id: c.id, text: c.text, done: Boolean(c.done) }))
+          ? task.checklist.map(c => ({
+              id: c.id,
+              text: c.text,
+              done: isSubtaskDoneOnDate(task, c, appState.activeDate)
+            }))
           : [];
         renderModalChecklistDraft();
 
@@ -3763,6 +3841,9 @@
         document.getElementById('tmDailySchedule').value = 'everyday';
         document.getElementById('tmNote').value = '';
         setModalMinutesFields(defaultType === 'todo' ? 0 : 60);
+
+        if (resetCb) resetCb.checked = (defaultType === 'daily');
+        updateChecklistModeHintUI();
 
         modalChecklistDraft = [];
         renderModalChecklistDraft();
@@ -3784,6 +3865,13 @@
       const t = document.getElementById('tmType').value;
       document.getElementById('tmHabitOptions').classList.toggle('hidden', t !== 'habit');
       document.getElementById('tmDailyOptions').classList.toggle('hidden', t !== 'daily');
+      if (!editingTaskId && !checklistModeTouched) {
+        const resetCb = document.getElementById('tmChecklistResetDaily');
+        if (resetCb) {
+          resetCb.checked = (t === 'daily');
+          updateChecklistModeHintUI();
+        }
+      }
       if (!skipOrderReset) {
         populateOrderPositionSelect(t, editingTaskId);
       }
@@ -3795,7 +3883,6 @@
         showToast('Введи название задания!', 'err');
         return;
       }
-      // Also capture any unadded text sitting in tmNewSubtaskInput
       const pendingSubInput = document.getElementById('tmNewSubtaskInput');
       if (pendingSubInput && (pendingSubInput.value || '').trim()) {
         addModalChecklistItem();
@@ -3809,9 +3896,13 @@
       const habitDir = document.getElementById('tmHabitDir').value;
       const schedule = document.getElementById('tmDailySchedule').value;
       const desiredPos = parseInt(document.getElementById('tmOrderPos').value, 10) || 1;
+      const checklistResetDaily = Boolean(document.getElementById('tmChecklistResetDaily')?.checked);
+
       const cleanedChecklist = modalChecklistDraft
         .map(c => ({ id: c.id, text: (c.text || '').trim(), done: Boolean(c.done) }))
         .filter(c => c.text.length > 0);
+      const validIds = new Set(cleanedChecklist.map(c => c.id));
+      const doneTodayIds = cleanedChecklist.filter(c => c.done).map(c => c.id);
 
       if (editingTaskId) {
         const task = appState.tasks.find(t => t.id === editingTaskId);
@@ -3824,12 +3915,35 @@
           task.habitDir = type === 'habit' ? habitDir : 'pos';
           task.schedule = type === 'daily' ? schedule : 'everyday';
           task.note = note;
-          task.checklist = cleanedChecklist;
+          task.checklistResetDaily = checklistResetDaily;
+
+          if (!task.checklistDoneByDate || typeof task.checklistDoneByDate !== 'object') {
+            task.checklistDoneByDate = {};
+          }
+          Object.keys(task.checklistDoneByDate).forEach(dk => {
+            const filtered = (task.checklistDoneByDate[dk] || []).filter(id => validIds.has(id));
+            if (filtered.length > 0) task.checklistDoneByDate[dk] = filtered;
+            else delete task.checklistDoneByDate[dk];
+          });
+
+          if (checklistResetDaily) {
+            if (doneTodayIds.length > 0) task.checklistDoneByDate[appState.activeDate] = doneTodayIds;
+            else delete task.checklistDoneByDate[appState.activeDate];
+            task.checklist = cleanedChecklist.map(c => ({ id: c.id, text: c.text, done: false }));
+          } else {
+            task.checklist = cleanedChecklist;
+          }
+
           moveTaskToColumnPosition(task.id, desiredPos);
           showToast(`Обновлено: ${title}`);
         }
       } else {
         const newId = 't_' + Date.now();
+        const checklistDoneByDate = {};
+        if (checklistResetDaily && doneTodayIds.length > 0) {
+          checklistDoneByDate[appState.activeDate] = doneTodayIds;
+        }
+
         appState.tasks.push({
           id: newId,
           type,
@@ -3844,7 +3958,11 @@
           negCount: 0,
           completedDates: [],
           completedDate: null,
-          checklist: cleanedChecklist
+          checklistResetDaily,
+          checklistDoneByDate,
+          checklist: checklistResetDaily
+            ? cleanedChecklist.map(c => ({ id: c.id, text: c.text, done: false }))
+            : cleanedChecklist
         });
         moveTaskToColumnPosition(newId, desiredPos);
         showToast(`Добавлено: ${title}`);
@@ -4191,6 +4309,7 @@
         t.negCount = 0;
         t.completedDates = [];
         t.completedDate = null;
+        t.checklistDoneByDate = {};
         if (Array.isArray(t.checklist)) {
           t.checklist.forEach(c => { c.done = false; });
         }
@@ -4361,25 +4480,32 @@
       }
     }
 
-    function renderTaskChecklistBlock(task) {
+    function renderTaskChecklistBlock(task, dateIso = appState.activeDate) {
       if (!Array.isArray(task.checklist) || task.checklist.length === 0) return '';
       return `
         <div class="task-checklist">
-          ${task.checklist.map(sub => `
-            <button type="button" onclick="toggleTaskSubtask('${task.id}', '${sub.id}')" class="subtask-row ${sub.done ? 'sub-done' : ''}">
-              <span class="subtask-box">✓</span>
-              <span style="flex: 1; word-break: break-word;">${sub.text}</span>
-            </button>
-          `).join('')}
+          ${task.checklist.map(sub => {
+            const isSubDone = isSubtaskDoneOnDate(task, sub, dateIso);
+            return `
+              <button type="button" onclick="toggleTaskSubtask('${task.id}', '${sub.id}', '${dateIso}')" class="subtask-row ${isSubDone ? 'sub-done' : ''}">
+                <span class="subtask-box">✓</span>
+                <span style="flex: 1; word-break: break-word;">${sub.text}</span>
+              </button>
+            `;
+          }).join('')}
         </div>
       `;
     }
 
-    function renderChecklistProgressBadge(task) {
+    function renderChecklistProgressBadge(task, dateIso = appState.activeDate) {
       if (!Array.isArray(task.checklist) || task.checklist.length === 0) return '';
-      const doneCount = task.checklist.filter(c => c.done).length;
+      const doneCount = task.checklist.filter(c => isSubtaskDoneOnDate(task, c, dateIso)).length;
       const allDone = doneCount === task.checklist.length;
-      return `<span class="badge ${allDone ? 'badge-green' : ''} mono" title="Прогресс чек-листа">☑️ ${doneCount}/${task.checklist.length}</span>`;
+      const modeIcon = task.checklistResetDaily ? '🔄' : '📌';
+      const modeTitle = task.checklistResetDaily
+        ? 'Ежедневный чек-лист: сбрасывается каждый день'
+        : 'Накопительный чек-лист: прогресс переносится на все дни';
+      return `<span class="badge ${allDone ? 'badge-green' : ''} mono" title="${modeTitle}">${modeIcon} ${doneCount}/${task.checklist.length}</span>`;
     }
 
     function renderTaskActionsBlock(task, idxInCol, totalInCol) {
@@ -5981,6 +6107,7 @@
             negCount: Math.max(rt.negCount || 0, lt.negCount || 0),
             completedDates: mergedDates,
             completedDate: compDate,
+            checklistResetDaily: Boolean(lt.checklistResetDaily), checklistDoneByDate: { ...(rt.checklistDoneByDate || {}), ...(lt.checklistDoneByDate || {}) },
             checklist: Array.from(chkMap.values())
           });
         }
