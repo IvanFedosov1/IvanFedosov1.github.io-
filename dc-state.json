@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-01T05:38:00.339Z",
-  "activeDate": "2026-12-01",
+  "updatedAt": "2026-12-01T05:38:13.520Z",
+  "activeDate": "2026-11-30",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
@@ -196,12 +196,12 @@
         {
           "id": "chk_1794477641419_ut9",
           "text": "Спринт 1",
-          "done": false
+          "done": true
         },
         {
           "id": "chk_1794477645195_zoj",
           "text": "Спринт 2",
-          "done": false
+          "done": true
         }
       ]
     },
