@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T09:17:40.192Z",
+  "updatedAt": "2026-12-01T09:18:06.739Z",
   "activeDate": "2026-12-01",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -102,7 +102,7 @@
       "title": "Спринт 90 минут 💀",
       "category": "code",
       "difficulty": "hard",
-      "habitDir": "both",
+      "habitDir": "pos",
       "schedule": "everyday",
       "note": "",
       "posCount": 0,
