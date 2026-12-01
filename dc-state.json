@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T09:46:14.141Z",
+  "updatedAt": "2026-12-01T09:46:52.682Z",
   "activeDate": "2026-12-01",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -13,7 +13,8 @@
       "up_k8s": 1,
       "up_blade": 2,
       "up_cron": 1,
-      "up_ln2": 1
+      "up_ln2": 1,
+      "up_tier5": 1
     },
     "skills": [
       "sk_root",
