@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T05:38:17.142Z",
+  "updatedAt": "2026-12-01T09:17:00.103Z",
   "activeDate": "2026-12-01",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -110,7 +110,9 @@
       "completedDates": [],
       "minutes": 90,
       "completedDate": null,
-      "checklist": []
+      "checklist": [],
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {}
     },
     {
       "id": "t_hab_60",
@@ -126,7 +128,9 @@
       "minutes": 60,
       "completedDate": null,
       "schedule": "everyday",
-      "checklist": []
+      "checklist": [],
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {}
     },
     {
       "id": "t_hab_30",
@@ -142,7 +146,9 @@
       "minutes": 30,
       "completedDate": null,
       "schedule": "everyday",
-      "checklist": []
+      "checklist": [],
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {}
     },
     {
       "id": "t_hab_pool",
@@ -157,7 +163,9 @@
       "completedDates": [],
       "minutes": 60,
       "completedDate": null,
-      "checklist": []
+      "checklist": [],
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {}
     },
     {
       "id": "t_hab_distract",
@@ -172,7 +180,9 @@
       "completedDates": [],
       "minutes": 30,
       "completedDate": null,
-      "checklist": []
+      "checklist": [],
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {}
     },
     {
       "id": "t_1794477655284",
@@ -196,14 +206,21 @@
         {
           "id": "chk_1794477641419_ut9",
           "text": "Спринт 1",
-          "done": true
+          "done": false
         },
         {
           "id": "chk_1794477645195_zoj",
           "text": "Спринт 2",
-          "done": true
+          "done": false
         }
-      ]
+      ],
+      "checklistResetDaily": true,
+      "checklistDoneByDate": {
+        "2026-12-01": [
+          "chk_1794477641419_ut9",
+          "chk_1794477645195_zoj"
+        ]
+      }
     },
     {
       "id": "t_day_plan",
@@ -220,7 +237,9 @@
       "negCount": 0,
       "minutes": 10,
       "completedDate": null,
-      "checklist": []
+      "checklist": [],
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {}
     },
     {
       "id": "t_1794413439840",
@@ -236,7 +255,9 @@
       "completedDates": [],
       "minutes": 0,
       "completedDate": null,
-      "checklist": []
+      "checklist": [],
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {}
     },
     {
       "id": "t_1794459950770",
@@ -254,7 +275,9 @@
       ],
       "minutes": 10,
       "completedDate": "2026-11-12",
-      "checklist": []
+      "checklist": [],
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {}
     },
     {
       "id": "t_1794459987162",
@@ -272,7 +295,9 @@
       ],
       "minutes": 10,
       "completedDate": null,
-      "checklist": []
+      "checklist": [],
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {}
     },
     {
       "id": "t_1794461371115",
@@ -290,7 +315,9 @@
       ],
       "minutes": 60,
       "completedDate": "2026-11-12",
-      "checklist": []
+      "checklist": [],
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {}
     },
     {
       "id": "t_1794463683649",
@@ -308,7 +335,9 @@
       ],
       "minutes": 60,
       "completedDate": "2026-11-12",
-      "checklist": []
+      "checklist": [],
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {}
     },
     {
       "id": "t_1794486237959",
@@ -335,7 +364,9 @@
           "text": "Проверить счёт фактуры и разобраться с НДС в целом всё ли корректно, есть пока сомнения",
           "done": false
         }
-      ]
+      ],
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {}
     }
   ],
   "customStreaks": [
