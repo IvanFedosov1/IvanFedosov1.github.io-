@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T05:52:20.061Z",
+  "updatedAt": "2026-12-02T05:53:58.629Z",
   "activeDate": "2026-12-01",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -424,6 +424,35 @@
         {
           "id": "chk_1796190671680_vpu",
           "text": "Нужен механизм для ручного сопоставления реквизитов которым не нашёлся аналог в БП с записью в регистр как сейчас с номенклатурой",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "t_1796190836237",
+      "type": "todo",
+      "title": "Обмены с БП блок \"Есть расхождения\"",
+      "category": "work",
+      "difficulty": "medium",
+      "minutes": 0,
+      "habitDir": "pos",
+      "schedule": "everyday",
+      "note": "",
+      "posCount": 0,
+      "negCount": 0,
+      "completedDates": [],
+      "completedDate": null,
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {},
+      "checklist": [
+        {
+          "id": "chk_1796190813471_uy4",
+          "text": "Нужна удобная форма просмотра расхождений с переходом к документу для исправления",
+          "done": false
+        },
+        {
+          "id": "chk_1796190828993_2x1",
+          "text": "Заполнить саму таблицу данными визуальными",
           "done": false
         }
       ]
