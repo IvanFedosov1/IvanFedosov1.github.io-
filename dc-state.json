@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T05:48:36.203Z",
+  "updatedAt": "2026-12-02T05:49:55.932Z",
   "activeDate": "2026-12-01",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -395,6 +395,35 @@
         {
           "id": "chk_1796117416436_3z8",
           "text": "Решить проблему с валютами. В ерп рубли, в бухгалтерии валюта, сравнивать тогда суммы документов в валюте",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "t_1796190593546",
+      "type": "todo",
+      "title": "Обмены с БП блок \"Можно создавать\"",
+      "category": "work",
+      "difficulty": "medium",
+      "minutes": 0,
+      "habitDir": "pos",
+      "schedule": "everyday",
+      "note": "",
+      "posCount": 0,
+      "negCount": 0,
+      "completedDates": [],
+      "completedDate": null,
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {},
+      "checklist": [
+        {
+          "id": "chk_1796190549576_dxp",
+          "text": "Заполнить таблицу визуальными данными",
+          "done": false
+        },
+        {
+          "id": "chk_1796190587081_bsk",
+          "text": "Механизм снятия с регистрации в плане обмена (общий с нет расхождений) автоматический или полу автоматический",
           "done": false
         }
       ]
