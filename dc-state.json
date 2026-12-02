@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-02T06:16:36.436Z",
+  "updatedAt": "2026-12-02T07:47:46.980Z",
   "activeDate": "2026-12-02",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
-    "level": 5,
-    "xp": 287,
+    "level": 6,
+    "xp": 39,
     "hp": 140,
-    "tflops": 92,
-    "sp": 1,
+    "tflops": 136,
+    "sp": 2,
     "upgrades": {
       "up_k8s": 1,
       "up_blade": 2,
@@ -46,6 +46,10 @@
       "fam_dragon": {
         "stage": 1,
         "feedProgress": 0
+      },
+      "fam_phoenix": {
+        "stage": 1,
+        "feedProgress": 0
       }
     },
     "relics": {
@@ -61,7 +65,7 @@
     "claimedMegaprojects": [
       "mp_qcore"
     ],
-    "activeMegaprojectId": "mp_fiber",
+    "activeMegaprojectId": "mp_hydro_tower",
     "megaprojectProgress": {
       "mp_qcore": 600,
       "mp_agi": 0,
@@ -69,7 +73,7 @@
       "mp_orbital": 0,
       "mp_dyson": 0,
       "mp_diesel": 300,
-      "mp_fiber": 420,
+      "mp_fiber": 450,
       "mp_hydro_tower": 0,
       "mp_solar": 0,
       "mp_radar": 0,
@@ -124,7 +128,7 @@
       "difficulty": "medium",
       "habitDir": "pos",
       "note": "",
-      "posCount": 10,
+      "posCount": 11,
       "negCount": 0,
       "completedDates": [],
       "minutes": 60,
@@ -217,7 +221,11 @@
         }
       ],
       "checklistResetDaily": true,
-      "checklistDoneByDate": {}
+      "checklistDoneByDate": {
+        "2026-12-02": [
+          "chk_1794477641419_ut9"
+        ]
+      }
     },
     {
       "id": "t_1794413439840",
@@ -842,6 +850,19 @@
       "tflops": 20,
       "direction": "pos",
       "time": "09:16"
+    },
+    {
+      "id": "ev_1796197662916_nq3a",
+      "date": "2026-12-02",
+      "taskId": "t_hab_60",
+      "title": "Спринт 60 мин",
+      "category": "code",
+      "difficulty": "medium",
+      "minutes": 60,
+      "xp": 52,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "10:47"
     }
   ]
 }
