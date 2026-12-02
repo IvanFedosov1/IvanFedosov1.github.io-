@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T09:47:24.860Z",
+  "updatedAt": "2026-12-02T05:46:47.067Z",
   "activeDate": "2026-12-01",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -349,7 +349,7 @@
     {
       "id": "t_1796117416436",
       "type": "todo",
-      "title": "Проект обмены с бухгалтерией",
+      "title": "Проект обмены с бухгалтерией общие заметки",
       "category": "work",
       "difficulty": "medium",
       "minutes": 0,
