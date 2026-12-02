@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-02T07:47:46.980Z",
+  "updatedAt": "2026-12-02T08:48:08.817Z",
   "activeDate": "2026-12-02",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
     "level": 6,
-    "xp": 39,
+    "xp": 147,
     "hp": 140,
-    "tflops": 136,
+    "tflops": 236,
     "sp": 2,
     "upgrades": {
       "up_k8s": 1,
@@ -74,7 +74,7 @@
       "mp_dyson": 0,
       "mp_diesel": 300,
       "mp_fiber": 450,
-      "mp_hydro_tower": 0,
+      "mp_hydro_tower": 120,
       "mp_solar": 0,
       "mp_radar": 0,
       "mp_nuclear": 0,
@@ -128,7 +128,7 @@
       "difficulty": "medium",
       "habitDir": "pos",
       "note": "",
-      "posCount": 11,
+      "posCount": 12,
       "negCount": 0,
       "completedDates": [],
       "minutes": 60,
@@ -205,7 +205,8 @@
       "completedDates": [
         "2026-11-12",
         "2026-11-20",
-        "2026-11-27"
+        "2026-11-27",
+        "2026-12-02"
       ],
       "completedDate": null,
       "checklist": [
@@ -223,7 +224,8 @@
       "checklistResetDaily": true,
       "checklistDoneByDate": {
         "2026-12-02": [
-          "chk_1794477641419_ut9"
+          "chk_1794477641419_ut9",
+          "chk_1794477645195_zoj"
         ]
       }
     },
@@ -863,6 +865,32 @@
       "tflops": 44,
       "direction": "pos",
       "time": "10:47"
+    },
+    {
+      "id": "ev_1796201283069_vk87",
+      "date": "2026-12-02",
+      "taskId": "t_hab_60",
+      "title": "Спринт 60 мин",
+      "category": "code",
+      "difficulty": "medium",
+      "minutes": 60,
+      "xp": 52,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "11:48"
+    },
+    {
+      "id": "ev_1796201286406_kga1",
+      "date": "2026-12-02",
+      "taskId": "t_1794477655284",
+      "title": "Выполнить два спринта по часу за день",
+      "category": "work",
+      "difficulty": "medium",
+      "minutes": 0,
+      "xp": 56,
+      "tflops": 56,
+      "direction": "pos",
+      "time": "11:48"
     }
   ]
 }
