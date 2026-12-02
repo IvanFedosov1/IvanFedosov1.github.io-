@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T05:52:11.735Z",
+  "updatedAt": "2026-12-02T05:52:20.061Z",
   "activeDate": "2026-12-01",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -405,30 +405,6 @@
       ]
     },
     {
-      "id": "t_1796117416436",
-      "type": "todo",
-      "title": "Проект обмены с бухгалтерией общие заметки",
-      "category": "work",
-      "difficulty": "medium",
-      "minutes": 0,
-      "habitDir": "pos",
-      "schedule": "everyday",
-      "note": "",
-      "posCount": 0,
-      "negCount": 0,
-      "completedDates": [],
-      "completedDate": null,
-      "checklistResetDaily": false,
-      "checklistDoneByDate": {},
-      "checklist": [
-        {
-          "id": "chk_1796117416436_3z8",
-          "text": "Решить проблему с валютами. В ерп рубли, в бухгалтерии валюта, сравнивать тогда суммы документов в валюте",
-          "done": false
-        }
-      ]
-    },
-    {
       "id": "t_1796190729372",
       "type": "todo",
       "title": "Обмены с БП блок \"Нельзя создавать\"",
@@ -448,6 +424,30 @@
         {
           "id": "chk_1796190671680_vpu",
           "text": "Нужен механизм для ручного сопоставления реквизитов которым не нашёлся аналог в БП с записью в регистр как сейчас с номенклатурой",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "t_1796117416436",
+      "type": "todo",
+      "title": "Проект обмены с бухгалтерией общие заметки",
+      "category": "work",
+      "difficulty": "medium",
+      "minutes": 0,
+      "habitDir": "pos",
+      "schedule": "everyday",
+      "note": "",
+      "posCount": 0,
+      "negCount": 0,
+      "completedDates": [],
+      "completedDate": null,
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {},
+      "checklist": [
+        {
+          "id": "chk_1796117416436_3z8",
+          "text": "Решить проблему с валютами. В ерп рубли, в бухгалтерии валюта, сравнивать тогда суммы документов в валюте",
           "done": false
         }
       ]
