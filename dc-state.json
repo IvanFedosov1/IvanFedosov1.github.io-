@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-02T06:09:24.750Z",
+  "updatedAt": "2026-12-02T06:16:36.436Z",
   "activeDate": "2026-12-02",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
     "level": 5,
-    "xp": 264,
+    "xp": 287,
     "hp": 140,
-    "tflops": 72,
+    "tflops": 92,
     "sp": 1,
     "upgrades": {
       "up_k8s": 1,
@@ -24,7 +24,7 @@
     ]
   },
   "collection": {
-    "energyCores": 14,
+    "energyCores": 15,
     "equippedFamiliarId": "fam_python",
     "familiars": {
       "fam_rust": {
@@ -69,7 +69,7 @@
       "mp_orbital": 0,
       "mp_dyson": 0,
       "mp_diesel": 300,
-      "mp_fiber": 390,
+      "mp_fiber": 420,
       "mp_hydro_tower": 0,
       "mp_solar": 0,
       "mp_radar": 0,
@@ -142,7 +142,7 @@
       "difficulty": "easy",
       "habitDir": "pos",
       "note": "",
-      "posCount": 2,
+      "posCount": 3,
       "negCount": 0,
       "completedDates": [],
       "minutes": 30,
@@ -829,6 +829,19 @@
       "tflops": 26,
       "direction": "pos",
       "time": "13:19"
+    },
+    {
+      "id": "ev_1796192194010_pn9h",
+      "date": "2026-12-02",
+      "taskId": "t_hab_30",
+      "title": "Спринт 30 мин",
+      "category": "code",
+      "difficulty": "easy",
+      "minutes": 30,
+      "xp": 23,
+      "tflops": 20,
+      "direction": "pos",
+      "time": "09:16"
     }
   ]
 }
