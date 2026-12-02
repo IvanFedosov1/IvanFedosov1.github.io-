@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T05:46:47.067Z",
+  "updatedAt": "2026-12-02T05:48:24.791Z",
   "activeDate": "2026-12-01",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -366,6 +366,35 @@
         {
           "id": "chk_1796117416436_3z8",
           "text": "Решить проблему с валютами. В ерп рубли, в бухгалтерии валюта, сравнивать тогда суммы документов в валюте",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "t_1796190502391",
+      "type": "todo",
+      "title": "Обмены с БП блок нет расхождений",
+      "category": "work",
+      "difficulty": "medium",
+      "minutes": 0,
+      "habitDir": "pos",
+      "schedule": "everyday",
+      "note": "",
+      "posCount": 0,
+      "negCount": 0,
+      "completedDates": [],
+      "completedDate": null,
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {},
+      "checklist": [
+        {
+          "id": "chk_1796190479424_opi",
+          "text": "Заполнить таблицу данными, продумать что нужно выводить",
+          "done": false
+        },
+        {
+          "id": "chk_1796190499439_rvf",
+          "text": "Сделать механизм снятия с учёта в плане обмена документов без расхождений",
           "done": false
         }
       ]
