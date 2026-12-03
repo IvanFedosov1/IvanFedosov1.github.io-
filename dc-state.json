@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T11:17:56.708Z",
+  "updatedAt": "2026-12-03T12:09:48.794Z",
   "activeDate": "2026-12-03",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -350,7 +350,7 @@
         {
           "id": "chk_1794486332053_uuo",
           "text": "Проверить счёт фактуры и разобраться с НДС в целом всё ли корректно, есть пока сомнения",
-          "done": false
+          "done": true
         }
       ],
       "checklistResetDaily": false,
