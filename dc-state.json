@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-03T05:05:06.549Z",
-  "activeDate": "2026-12-03",
+  "updatedAt": "2026-12-03T09:38:15.828Z",
+  "activeDate": "2026-12-02",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
@@ -497,7 +497,7 @@
         {
           "id": "chk_1796211024370_6kd",
           "text": "Сделать общую 1 таблицу и фильтровать её в зависимости от категории",
-          "done": false
+          "done": true
         }
       ]
     }
