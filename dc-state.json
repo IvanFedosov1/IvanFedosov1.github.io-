@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-04T09:43:36.776Z",
+  "updatedAt": "2026-12-04T09:43:39.545Z",
   "activeDate": "2026-12-04",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
     "level": 6,
-    "xp": 147,
+    "xp": 199,
     "hp": 140,
-    "tflops": 236,
+    "tflops": 280,
     "sp": 2,
     "upgrades": {
       "up_k8s": 1,
@@ -74,7 +74,7 @@
       "mp_dyson": 0,
       "mp_diesel": 300,
       "mp_fiber": 450,
-      "mp_hydro_tower": 120,
+      "mp_hydro_tower": 180,
       "mp_solar": 0,
       "mp_radar": 0,
       "mp_nuclear": 0,
@@ -128,7 +128,7 @@
       "difficulty": "medium",
       "habitDir": "pos",
       "note": "",
-      "posCount": 12,
+      "posCount": 13,
       "negCount": 0,
       "completedDates": [],
       "minutes": 60,
@@ -901,6 +901,19 @@
       "tflops": 56,
       "direction": "pos",
       "time": "11:48"
+    },
+    {
+      "id": "ev_1796377416998_17yq",
+      "date": "2026-12-04",
+      "taskId": "t_hab_60",
+      "title": "Спринт 60 мин",
+      "category": "code",
+      "difficulty": "medium",
+      "minutes": 60,
+      "xp": 52,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "12:43"
     }
   ]
 }
