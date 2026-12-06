@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T12:48:49.062Z",
+  "updatedAt": "2026-12-06T12:49:20.477Z",
   "activeDate": "2026-12-06",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -517,6 +517,30 @@
         {
           "id": "chk_1796384900324_2fm",
           "text": "Проблема с округлением копеек в валюте, вылазят различия, нужно проверить",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "t_1796561358022",
+      "type": "todo",
+      "title": "Список аниме",
+      "category": "study",
+      "difficulty": "trivial",
+      "minutes": 0,
+      "habitDir": "pos",
+      "schedule": "everyday",
+      "note": "",
+      "posCount": 0,
+      "negCount": 0,
+      "completedDates": [],
+      "completedDate": null,
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {},
+      "checklist": [
+        {
+          "id": "chk_1796561358016_rvj",
+          "text": "Цифровой цирк",
           "done": false
         }
       ]
