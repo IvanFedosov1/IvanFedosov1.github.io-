@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-07T09:48:06.548Z",
+  "updatedAt": "2026-12-07T09:50:28.298Z",
   "activeDate": "2026-12-07",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
-    "level": 6,
-    "xp": 307,
+    "level": 7,
+    "xp": 113,
     "hp": 140,
-    "tflops": 380,
-    "sp": 2,
+    "tflops": 512,
+    "sp": 3,
     "upgrades": {
       "up_k8s": 1,
       "up_blade": 2,
@@ -50,6 +50,18 @@
       "fam_phoenix": {
         "stage": 1,
         "feedProgress": 0
+      },
+      "fam_fox": {
+        "stage": 1,
+        "feedProgress": 0
+      },
+      "fam_octo": {
+        "stage": 1,
+        "feedProgress": 0
+      },
+      "fam_docker": {
+        "stage": 1,
+        "feedProgress": 0
       }
     },
     "relics": {
@@ -74,7 +86,7 @@
       "mp_dyson": 0,
       "mp_diesel": 300,
       "mp_fiber": 450,
-      "mp_hydro_tower": 300,
+      "mp_hydro_tower": 480,
       "mp_solar": 0,
       "mp_radar": 0,
       "mp_nuclear": 0,
@@ -128,7 +140,7 @@
       "difficulty": "medium",
       "habitDir": "pos",
       "note": "",
-      "posCount": 14,
+      "posCount": 17,
       "negCount": 0,
       "completedDates": [],
       "minutes": 60,
@@ -979,6 +991,45 @@
       "tflops": 56,
       "direction": "pos",
       "time": "13:34"
+    },
+    {
+      "id": "ev_1796637025804_7uis",
+      "date": "2026-12-07",
+      "taskId": "t_hab_60",
+      "title": "Спринт 60 мин",
+      "category": "code",
+      "difficulty": "medium",
+      "minutes": 60,
+      "xp": 52,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "12:50"
+    },
+    {
+      "id": "ev_1796637025924_3dks",
+      "date": "2026-12-07",
+      "taskId": "t_hab_60",
+      "title": "Спринт 60 мин",
+      "category": "code",
+      "difficulty": "medium",
+      "minutes": 60,
+      "xp": 52,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "12:50"
+    },
+    {
+      "id": "ev_1796637026044_upyn",
+      "date": "2026-12-07",
+      "taskId": "t_hab_60",
+      "title": "Спринт 60 мин",
+      "category": "code",
+      "difficulty": "medium",
+      "minutes": 60,
+      "xp": 52,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "12:50"
     }
   ]
 }
