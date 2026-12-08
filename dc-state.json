@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T06:04:00.681Z",
+  "updatedAt": "2026-12-08T06:04:07.140Z",
   "activeDate": "2026-12-08",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -541,7 +541,7 @@
       "id": "t_1796709838223",
       "type": "habit",
       "title": "Походить на орбитреке",
-      "category": "work",
+      "category": "cooling",
       "difficulty": "medium",
       "minutes": 45,
       "habitDir": "pos",
