@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:55:08.869Z",
+  "updatedAt": "2026-12-08T06:03:19.980Z",
   "activeDate": "2026-12-08",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -186,23 +186,6 @@
       "checklistDoneByDate": {}
     },
     {
-      "id": "t_hab_distract",
-      "type": "habit",
-      "title": "Срыв спринта / Думскроллинг (SIGKILL)",
-      "category": "work",
-      "difficulty": "easy",
-      "habitDir": "neg",
-      "note": "Штраф по стабильности SLA кластера",
-      "posCount": 0,
-      "negCount": 6,
-      "completedDates": [],
-      "minutes": 30,
-      "completedDate": null,
-      "checklist": [],
-      "checklistResetDaily": false,
-      "checklistDoneByDate": {}
-    },
-    {
       "id": "t_1794477655284",
       "type": "daily",
       "title": "Выполнить два спринта по часу за день",
@@ -250,24 +233,6 @@
           "chk_1794477645195_zoj"
         ]
       }
-    },
-    {
-      "id": "t_1794413439840",
-      "type": "habit",
-      "title": "Не ел сладкое",
-      "category": "cat_1794473968438",
-      "difficulty": "easy",
-      "habitDir": "both",
-      "schedule": "everyday",
-      "note": "шоколадки и тд",
-      "posCount": 6,
-      "negCount": 7,
-      "completedDates": [],
-      "minutes": 0,
-      "completedDate": null,
-      "checklist": [],
-      "checklistResetDaily": false,
-      "checklistDoneByDate": {}
     },
     {
       "id": "t_1794459950770",
