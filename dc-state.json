@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:53:49.140Z",
+  "updatedAt": "2026-12-08T05:53:54.715Z",
   "activeDate": "2026-12-08",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -367,7 +367,7 @@
         {
           "id": "chk_1796299806575_q84",
           "text": "Валюта, сделать проверку совпадения валют",
-          "done": false
+          "done": true
         },
         {
           "id": "chk_1796300763367_jpb",
