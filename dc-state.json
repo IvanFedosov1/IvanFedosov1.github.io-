@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-08T12:03:53.937Z",
+  "updatedAt": "2026-12-08T12:04:01.208Z",
   "activeDate": "2026-12-08",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
-    "level": 7,
-    "xp": 265,
+    "level": 8,
+    "xp": 77,
     "hp": 140,
-    "tflops": 656,
-    "sp": 3,
+    "tflops": 844,
+    "sp": 4,
     "upgrades": {
       "up_k8s": 1,
       "up_blade": 2,
@@ -62,6 +62,10 @@
       "fam_docker": {
         "stage": 1,
         "feedProgress": 0
+      },
+      "fam_falcon": {
+        "stage": 1,
+        "feedProgress": 0
       }
     },
     "relics": {
@@ -86,7 +90,7 @@
       "mp_dyson": 0,
       "mp_diesel": 300,
       "mp_fiber": 450,
-      "mp_hydro_tower": 630,
+      "mp_hydro_tower": 870,
       "mp_solar": 0,
       "mp_radar": 0,
       "mp_nuclear": 0,
@@ -140,7 +144,7 @@
       "difficulty": "medium",
       "habitDir": "pos",
       "note": "",
-      "posCount": 17,
+      "posCount": 20,
       "negCount": 0,
       "completedDates": [],
       "minutes": 60,
@@ -203,7 +207,8 @@
         "2026-11-27",
         "2026-12-02",
         "2026-12-04",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "completedDate": null,
       "checklist": [
@@ -229,6 +234,10 @@
           "chk_1794477641419_ut9"
         ],
         "2026-12-07": [
+          "chk_1794477641419_ut9",
+          "chk_1794477645195_zoj"
+        ],
+        "2026-12-08": [
           "chk_1794477641419_ut9",
           "chk_1794477645195_zoj"
         ]
@@ -1067,6 +1076,58 @@
       "tflops": 44,
       "direction": "pos",
       "time": "09:04"
+    },
+    {
+      "id": "ev_1796731438711_qccn",
+      "date": "2026-12-08",
+      "taskId": "t_1794477655284",
+      "title": "Выполнить два спринта по часу за день",
+      "category": "work",
+      "difficulty": "medium",
+      "minutes": 0,
+      "xp": 56,
+      "tflops": 56,
+      "direction": "pos",
+      "time": "15:03"
+    },
+    {
+      "id": "ev_1796731440935_nxvy",
+      "date": "2026-12-08",
+      "taskId": "t_hab_60",
+      "title": "Спринт 60 мин",
+      "category": "code",
+      "difficulty": "medium",
+      "minutes": 60,
+      "xp": 52,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "15:04"
+    },
+    {
+      "id": "ev_1796731441055_cpb7",
+      "date": "2026-12-08",
+      "taskId": "t_hab_60",
+      "title": "Спринт 60 мин",
+      "category": "code",
+      "difficulty": "medium",
+      "minutes": 60,
+      "xp": 52,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "15:04"
+    },
+    {
+      "id": "ev_1796731441159_a4pl",
+      "date": "2026-12-08",
+      "taskId": "t_hab_60",
+      "title": "Спринт 60 мин",
+      "category": "code",
+      "difficulty": "medium",
+      "minutes": 60,
+      "xp": 52,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "15:04"
     }
   ]
 }
