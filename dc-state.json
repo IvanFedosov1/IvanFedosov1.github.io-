@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-08T06:04:19.042Z",
+  "updatedAt": "2026-12-08T06:04:21.821Z",
   "activeDate": "2026-12-05",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
     "level": 7,
-    "xp": 217,
+    "xp": 265,
     "hp": 140,
-    "tflops": 612,
+    "tflops": 656,
     "sp": 3,
     "upgrades": {
       "up_k8s": 1,
@@ -24,7 +24,7 @@
     ]
   },
   "collection": {
-    "energyCores": 16,
+    "energyCores": 17,
     "equippedFamiliarId": "fam_python",
     "familiars": {
       "fam_rust": {
@@ -86,7 +86,7 @@
       "mp_dyson": 0,
       "mp_diesel": 300,
       "mp_fiber": 450,
-      "mp_hydro_tower": 585,
+      "mp_hydro_tower": 630,
       "mp_solar": 0,
       "mp_radar": 0,
       "mp_nuclear": 0,
@@ -547,7 +547,7 @@
       "habitDir": "pos",
       "schedule": "everyday",
       "note": "",
-      "posCount": 1,
+      "posCount": 2,
       "negCount": 0,
       "completedDates": [],
       "completedDate": null,
@@ -1045,6 +1045,19 @@
     {
       "id": "ev_1796709853160_dkon",
       "date": "2026-12-07",
+      "taskId": "t_1796709838223",
+      "title": "Походить на орбитреке",
+      "category": "cooling",
+      "difficulty": "medium",
+      "minutes": 45,
+      "xp": 48,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "09:04"
+    },
+    {
+      "id": "ev_1796709859471_blkr",
+      "date": "2026-12-05",
       "taskId": "t_1796709838223",
       "title": "Походить на орбитреке",
       "category": "cooling",
