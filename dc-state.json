@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T06:04:26.171Z",
+  "updatedAt": "2026-12-08T12:03:46.730Z",
   "activeDate": "2026-12-08",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -337,7 +337,7 @@
         {
           "id": "chk_1796300763367_jpb",
           "text": "Вернигору разобраться поч поля не даёт добавить",
-          "done": false
+          "done": true
         },
         {
           "id": "chk_1796709256396_86f",
