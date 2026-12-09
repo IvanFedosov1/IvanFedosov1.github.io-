@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T10:12:15.609Z",
+  "updatedAt": "2026-12-09T10:12:29.654Z",
   "activeDate": "2026-12-08",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -378,7 +378,7 @@
         {
           "id": "chk_1796190479424_opi",
           "text": "Заполнить таблицу данными, продумать что нужно выводить",
-          "done": false
+          "done": true
         },
         {
           "id": "chk_1796190499439_rvf",
