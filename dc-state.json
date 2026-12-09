@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-09T03:41:03.970Z",
-  "activeDate": "2026-12-09",
+  "updatedAt": "2026-12-09T09:39:33.157Z",
+  "activeDate": "2026-12-08",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
@@ -62,10 +62,6 @@
       "fam_docker": {
         "stage": 1,
         "feedProgress": 0
-      },
-      "fam_falcon": {
-        "stage": 1,
-        "feedProgress": 0
       }
     },
     "relics": {
@@ -74,14 +70,14 @@
       "rel_wafer": 3,
       "rel_vt100": 1,
       "rel_satoshi": 2,
-      "rel_apollo": 3,
+      "rel_apollo": 2,
       "rel_cherry": 2
     },
     "bonusMegaprojectMinutes": 0,
     "claimedMegaprojects": [
       "mp_qcore"
     ],
-    "activeMegaprojectId": "mp_solar",
+    "activeMegaprojectId": "mp_hydro_tower",
     "megaprojectProgress": {
       "mp_qcore": 600,
       "mp_agi": 0,
@@ -523,6 +519,11 @@
         {
           "id": "chk_1796787656505_whv",
           "text": "Гиперссылка на справочник веб сервисов",
+          "done": false
+        },
+        {
+          "id": "chk_1796809157028_wfu",
+          "text": "Быстрая кнопка добавления договора с контрагентом и последующим пересчётом таблицы",
           "done": false
         }
       ]
@@ -1005,6 +1006,19 @@
       "time": "13:34"
     },
     {
+      "id": "ev_1796709859471_blkr",
+      "date": "2026-12-05",
+      "taskId": "t_1796709838223",
+      "title": "Походить на орбитреке",
+      "category": "cooling",
+      "difficulty": "medium",
+      "minutes": 45,
+      "xp": 48,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "09:04"
+    },
+    {
       "id": "ev_1796637025804_7uis",
       "date": "2026-12-07",
       "taskId": "t_hab_60",
@@ -1059,19 +1073,6 @@
     {
       "id": "ev_1796709853160_dkon",
       "date": "2026-12-07",
-      "taskId": "t_1796709838223",
-      "title": "Походить на орбитреке",
-      "category": "cooling",
-      "difficulty": "medium",
-      "minutes": 45,
-      "xp": 48,
-      "tflops": 44,
-      "direction": "pos",
-      "time": "09:04"
-    },
-    {
-      "id": "ev_1796709859471_blkr",
-      "date": "2026-12-05",
       "taskId": "t_1796709838223",
       "title": "Походить на орбитреке",
       "category": "cooling",
