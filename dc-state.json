@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-10T12:28:55.768Z",
-  "activeDate": "2026-12-09",
+  "updatedAt": "2026-12-10T12:28:59.680Z",
+  "activeDate": "2026-12-10",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
     "level": 9,
-    "xp": 51,
+    "xp": 99,
     "hp": 140,
-    "tflops": 1220,
+    "tflops": 1264,
     "sp": 5,
     "upgrades": {
       "up_k8s": 1,
@@ -24,7 +24,7 @@
     ]
   },
   "collection": {
-    "energyCores": 21,
+    "energyCores": 22,
     "equippedFamiliarId": "fam_python",
     "familiars": {
       "fam_rust": {
@@ -92,7 +92,7 @@
       "mp_diesel": 300,
       "mp_fiber": 450,
       "mp_hydro_tower": 900,
-      "mp_solar": 360,
+      "mp_solar": 405,
       "mp_radar": 0,
       "mp_nuclear": 0,
       "mp_lunar": 0
@@ -607,7 +607,7 @@
       "habitDir": "pos",
       "schedule": "everyday",
       "note": "",
-      "posCount": 2,
+      "posCount": 3,
       "negCount": 0,
       "completedDates": [],
       "completedDate": null,
@@ -1281,6 +1281,19 @@
       "minutes": 0,
       "xp": 56,
       "tflops": 56,
+      "direction": "pos",
+      "time": "15:28"
+    },
+    {
+      "id": "ev_1796905737443_ynq7",
+      "date": "2026-12-09",
+      "taskId": "t_1796709838223",
+      "title": "Походить на орбитреке",
+      "category": "cooling",
+      "difficulty": "medium",
+      "minutes": 45,
+      "xp": 48,
+      "tflops": 44,
       "direction": "pos",
       "time": "15:28"
     }
