@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T07:20:30.929Z",
+  "updatedAt": "2026-12-10T07:20:35.407Z",
   "activeDate": "2026-12-10",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -356,7 +356,7 @@
         {
           "id": "chk_1796709256396_86f",
           "text": "Добавить сопоставление номенклатуры",
-          "done": false
+          "done": true
         },
         {
           "id": "chk_1796709306418_7h6",
