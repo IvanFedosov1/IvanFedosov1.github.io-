@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-10T11:59:25.450Z",
+  "updatedAt": "2026-12-10T12:28:20.766Z",
   "activeDate": "2026-12-10",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
     "level": 8,
-    "xp": 341,
+    "xp": 445,
     "hp": 140,
-    "tflops": 1076,
+    "tflops": 1164,
     "sp": 4,
     "upgrades": {
       "up_k8s": 1,
@@ -24,7 +24,7 @@
     ]
   },
   "collection": {
-    "energyCores": 19,
+    "energyCores": 21,
     "equippedFamiliarId": "fam_python",
     "familiars": {
       "fam_rust": {
@@ -91,7 +91,7 @@
       "mp_diesel": 300,
       "mp_fiber": 450,
       "mp_hydro_tower": 900,
-      "mp_solar": 180,
+      "mp_solar": 300,
       "mp_radar": 0,
       "mp_nuclear": 0,
       "mp_lunar": 0
@@ -144,7 +144,7 @@
       "difficulty": "medium",
       "habitDir": "pos",
       "note": "",
-      "posCount": 24,
+      "posCount": 26,
       "negCount": 0,
       "completedDates": [],
       "minutes": 60,
@@ -1238,6 +1238,32 @@
       "tflops": 44,
       "direction": "pos",
       "time": "15:55"
+    },
+    {
+      "id": "ev_1796905698203_gbr3",
+      "date": "2026-12-10",
+      "taskId": "t_hab_60",
+      "title": "Спринт 60 мин",
+      "category": "code",
+      "difficulty": "medium",
+      "minutes": 60,
+      "xp": 52,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "15:28"
+    },
+    {
+      "id": "ev_1796905698315_4jbk",
+      "date": "2026-12-10",
+      "taskId": "t_hab_60",
+      "title": "Спринт 60 мин",
+      "category": "code",
+      "difficulty": "medium",
+      "minutes": 60,
+      "xp": 52,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "15:28"
     }
   ]
 }
