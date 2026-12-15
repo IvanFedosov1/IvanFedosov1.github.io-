@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T09:36:12.640Z",
+  "updatedAt": "2026-12-15T09:36:24.508Z",
   "activeDate": "2026-12-15",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -547,7 +547,7 @@
         {
           "id": "chk_1796190828993_2x1",
           "text": "Заполнить саму таблицу данными визуальными",
-          "done": false
+          "done": true
         },
         {
           "id": "chk_1796296673692_iq5",
