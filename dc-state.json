@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T09:33:12.085Z",
+  "updatedAt": "2026-12-15T09:35:43.433Z",
   "activeDate": "2026-12-15",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -484,7 +484,7 @@
         {
           "id": "chk_1796190549576_dxp",
           "text": "Заполнить таблицу визуальными данными",
-          "done": false
+          "done": true
         },
         {
           "id": "chk_1796190587081_bsk",
