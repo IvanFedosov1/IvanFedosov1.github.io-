@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T09:36:24.508Z",
+  "updatedAt": "2026-12-15T09:36:27.680Z",
   "activeDate": "2026-12-15",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -552,7 +552,7 @@
         {
           "id": "chk_1796296673692_iq5",
           "text": "Учитывать валюту в строках и в документе",
-          "done": false
+          "done": true
         }
       ]
     },
