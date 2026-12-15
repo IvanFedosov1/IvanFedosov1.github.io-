@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-15T09:48:50.001Z",
-  "activeDate": "2026-12-15",
+  "updatedAt": "2026-12-15T09:49:47.211Z",
+  "activeDate": "2026-12-14",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
     "level": 9,
-    "xp": 441,
+    "xp": 489,
     "hp": 140,
-    "tflops": 1447,
+    "tflops": 1491,
     "sp": 5,
     "upgrades": {
       "up_k8s": 1,
@@ -77,7 +77,8 @@
       "rel_apollo": 2,
       "rel_cherry": 2,
       "rel_majorana": 1,
-      "rel_google99": 1
+      "rel_google99": 1,
+      "rel_i4004": 1
     },
     "bonusMegaprojectMinutes": 0,
     "claimedMegaprojects": [
@@ -93,7 +94,7 @@
       "mp_diesel": 300,
       "mp_fiber": 450,
       "mp_hydro_tower": 900,
-      "mp_solar": 705,
+      "mp_solar": 750,
       "mp_radar": 0,
       "mp_nuclear": 0,
       "mp_lunar": 0
@@ -651,7 +652,7 @@
       "habitDir": "pos",
       "schedule": "everyday",
       "note": "",
-      "posCount": 3,
+      "posCount": 4,
       "negCount": 0,
       "completedDates": [],
       "completedDate": null,
@@ -1392,6 +1393,19 @@
       "tflops": 46,
       "direction": "pos",
       "time": "12:47"
+    },
+    {
+      "id": "ev_1797328184792_cx1w",
+      "date": "2026-12-14",
+      "taskId": "t_1796709838223",
+      "title": "Походить на орбитреке",
+      "category": "cooling",
+      "difficulty": "medium",
+      "minutes": 45,
+      "xp": 48,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "12:49"
     }
   ]
 }
