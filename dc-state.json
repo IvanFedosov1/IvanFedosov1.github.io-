@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-15T09:35:49.168Z",
+  "updatedAt": "2026-12-15T09:36:07.602Z",
   "activeDate": "2026-12-15",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
     "level": 9,
-    "xp": 271,
+    "xp": 355,
     "hp": 140,
-    "tflops": 1356,
+    "tflops": 1401,
     "sp": 5,
     "upgrades": {
       "up_k8s": 1,
@@ -92,7 +92,7 @@
       "mp_diesel": 300,
       "mp_fiber": 450,
       "mp_hydro_tower": 900,
-      "mp_solar": 525,
+      "mp_solar": 585,
       "mp_radar": 0,
       "mp_nuclear": 0,
       "mp_lunar": 0
@@ -507,15 +507,17 @@
       "note": "",
       "posCount": 0,
       "negCount": 0,
-      "completedDates": [],
-      "completedDate": null,
+      "completedDates": [
+        "2026-12-15"
+      ],
+      "completedDate": "2026-12-15",
       "checklistResetDaily": false,
       "checklistDoneByDate": {},
       "checklist": [
         {
           "id": "chk_1796190671680_vpu",
           "text": "Нужен механизм для ручного сопоставления реквизитов которым не нашёлся аналог в БП с записью в регистр как сейчас с номенклатурой",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -1361,6 +1363,19 @@
       "tflops": 46,
       "direction": "pos",
       "time": "12:35"
+    },
+    {
+      "id": "ev_1797327365369_69kw",
+      "date": "2026-12-15",
+      "taskId": "t_1796190729372",
+      "title": "Обмены с БП блок \"Нельзя создавать\"",
+      "category": "work",
+      "difficulty": "medium",
+      "minutes": 0,
+      "xp": 84,
+      "tflops": 45,
+      "direction": "pos",
+      "time": "12:36"
     }
   ]
 }
