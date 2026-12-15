@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-15T08:54:32.412Z",
+  "updatedAt": "2026-12-15T09:33:12.085Z",
   "activeDate": "2026-12-15",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
     "level": 9,
-    "xp": 99,
+    "xp": 185,
     "hp": 140,
-    "tflops": 1264,
+    "tflops": 1310,
     "sp": 5,
     "upgrades": {
       "up_k8s": 1,
@@ -24,7 +24,7 @@
     ]
   },
   "collection": {
-    "energyCores": 22,
+    "energyCores": 23,
     "equippedFamiliarId": "fam_python",
     "familiars": {
       "fam_rust": {
@@ -92,7 +92,7 @@
       "mp_diesel": 300,
       "mp_fiber": 450,
       "mp_hydro_tower": 900,
-      "mp_solar": 405,
+      "mp_solar": 465,
       "mp_radar": 0,
       "mp_nuclear": 0,
       "mp_lunar": 0
@@ -445,8 +445,10 @@
       "note": "",
       "posCount": 0,
       "negCount": 0,
-      "completedDates": [],
-      "completedDate": null,
+      "completedDates": [
+        "2026-12-15"
+      ],
+      "completedDate": "2026-12-15",
       "checklistResetDaily": false,
       "checklistDoneByDate": {},
       "checklist": [
@@ -458,7 +460,7 @@
         {
           "id": "chk_1796190499439_rvf",
           "text": "Сделать механизм снятия с учёта в плане обмена документов без расхождений",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -1331,6 +1333,19 @@
       "tflops": 44,
       "direction": "pos",
       "time": "15:28"
+    },
+    {
+      "id": "ev_1797327189678_a1mh",
+      "date": "2026-12-15",
+      "taskId": "t_1796190502391",
+      "title": "Обмены с БП блок \"Нет расхождений\"",
+      "category": "work",
+      "difficulty": "medium",
+      "minutes": 0,
+      "xp": 86,
+      "tflops": 46,
+      "direction": "pos",
+      "time": "12:33"
     }
   ]
 }
