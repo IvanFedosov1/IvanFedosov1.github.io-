@@ -373,19 +373,15 @@
 
     /* HABITICA 3-COLUMN BOARD */
     .habitica-board {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      display: flex;
+      align-items: flex-start;
       gap: 14px;
       margin-bottom: 14px;
     }
 
-    @media (max-width: 860px) {
-      .habitica-board {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .board-col {
+      flex: 1 1 0;
+      min-width: 0;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -393,6 +389,86 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      transition: flex-basis 0.18s ease, padding 0.18s ease;
+    }
+
+    .board-col.col-collapsed {
+      flex: 0 0 54px;
+      padding: 12px 8px;
+      align-items: center;
+      cursor: pointer;
+      opacity: 0.78;
+    }
+
+    .board-col.col-collapsed:hover {
+      opacity: 1;
+      border-color: var(--cyan);
+    }
+
+    .board-col.col-collapsed .col-head {
+      flex-direction: column;
+      border-bottom: none;
+      padding-bottom: 0;
+      gap: 10px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .board-col.col-collapsed .col-title {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      gap: 8px;
+    }
+
+    .board-col.col-collapsed .col-title .badge {
+      writing-mode: horizontal-tb;
+      transform: rotate(180deg);
+    }
+
+    .board-col.col-collapsed .col-head-actions,
+    .board-col.col-collapsed .col-body {
+      display: none !important;
+    }
+
+    @media (max-width: 860px) {
+      .habitica-board {
+        flex-direction: column;
+      }
+      .board-col {
+        width: 100%;
+        flex: none;
+      }
+      .board-col.col-collapsed {
+        flex: none;
+        width: 100%;
+        padding: 10px 14px;
+        align-items: stretch;
+      }
+      .board-col.col-collapsed .col-head {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+      .board-col.col-collapsed .col-title {
+        writing-mode: horizontal-tb;
+        transform: none;
+      }
+      .board-col.col-collapsed .col-title .badge {
+        transform: none;
+      }
+    }
+
+    .task-item.task-collapsed .task-checklist,
+    .task-item.task-collapsed .task-note {
+      display: none !important;
+    }
+
+    .task-name-toggle {
+      cursor: pointer;
+    }
+
+    .task-name-toggle:hover {
+      color: var(--cyan);
     }
 
     .col-head {
@@ -1394,60 +1470,73 @@
       <!-- 3 COLUMNS LIKE HABITICA: HABITS, DAILIES, TODOS -->
       <div class="habitica-board">
         <!-- COLUMN 1: ПРИВЫЧКИ (HABITS +/-) -->
-        <div class="board-col">
+        <div id="col-habits" class="board-col" onclick="onCollapsedColClick(event, 'habits')">
           <div class="col-head">
             <div class="col-title">
+              <button type="button" id="colToggle-habits" onclick="toggleBoardColumn('habits', event)" class="icon-action-btn mono" title="Свернуть колонку">▾</button>
               <span>🔄 Привычки</span>
               <span id="countHabitsBadge" class="badge mono">0</span>
             </div>
-            <button type="button" onclick="openTaskModal('habit')" class="btn-small" style="padding: 3px 8px;">+ Привычка</button>
+            <div class="col-head-actions">
+              <button type="button" onclick="openTaskModal('habit')" class="btn-small" style="padding: 3px 8px;">+ Привычка</button>
+            </div>
           </div>
-          <div style="font-size: 11px; color: var(--muted);">
-            Многократные действия за день: <b style="color: var(--green);">+</b> монтирует узлы и дает TFLOPS, <b style="color: var(--red);">−</b> бьет по SLA
+          <div class="col-body" style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="font-size: 11px; color: var(--muted);">
+              Многократные действия за день: <b style="color: var(--green);">+</b> монтирует узлы и дает TFLOPS, <b style="color: var(--red);">−</b> бьет по SLA
+            </div>
+            <div id="habitsListContainer" class="task-list"></div>
           </div>
-          <div id="habitsListContainer" class="task-list"></div>
         </div>
 
         <!-- COLUMN 2: ЕЖЕДНЕВНЫЕ ДЕЛА (DAILIES / CRON) -->
-        <div class="board-col">
+        <div id="col-dailies" class="board-col" onclick="onCollapsedColClick(event, 'dailies')">
           <div class="col-head">
             <div class="col-title">
+              <button type="button" id="colToggle-dailies" onclick="toggleBoardColumn('dailies', event)" class="icon-action-btn mono" title="Свернуть колонку">▾</button>
               <span>📅 Ежедневные (Cron)</span>
               <span id="countDailiesBadge" class="badge mono">0</span>
             </div>
-            <button type="button" onclick="openTaskModal('daily')" class="btn-small" style="padding: 3px 8px;">+ Дейлик</button>
+            <div class="col-head-actions">
+              <button type="button" onclick="openTaskModal('daily')" class="btn-small" style="padding: 3px 8px;">+ Дейлик</button>
+            </div>
           </div>
-          <div style="font-size: 11px; color: var(--muted);">
-            Регулярные дела на дату <span class="mono" id="dailiesDateSub">11.11.2026</span>. Держат серии и охлаждение ЦОД
+          <div class="col-body" style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="font-size: 11px; color: var(--muted);">
+              Регулярные дела на дату <span class="mono" id="dailiesDateSub">11.11.2026</span>. Держат серии и охлаждение ЦОД
+            </div>
+            <div id="dailiesListContainer" class="task-list"></div>
           </div>
-          <div id="dailiesListContainer" class="task-list"></div>
         </div>
 
         <!-- COLUMN 3: РАЗОВЫЕ ЗАДАЧИ (TO-DOS / BACKLOG + ARCHIVE) -->
-        <div class="board-col">
+        <div id="col-todos" class="board-col" onclick="onCollapsedColClick(event, 'todos')">
           <div class="col-head">
             <div class="col-title">
+              <button type="button" id="colToggle-todos" onclick="toggleBoardColumn('todos', event)" class="icon-action-btn mono" title="Свернуть колонку">▾</button>
               <span>🎯 Задачи (Бэклог)</span>
               <span id="countTodosBadge" class="badge mono">0</span>
             </div>
-            <div style="display: flex; gap: 4px; align-items: center;">
+            <div class="col-head-actions" style="display: flex; gap: 4px; align-items: center;">
               <button type="button" id="toggleArchiveBtn" onclick="toggleBacklogArchiveView()" class="btn-small mono" style="padding: 3px 8px; font-size: 11px;" title="Показать или скрыть архив выполненных задач бэклога">
                 📦 Архив (0)
               </button>
               <button type="button" onclick="openTaskModal('todo')" class="btn-small" style="padding: 3px 8px;">+ Задача</button>
             </div>
           </div>
-          <div id="todosColumnSubtext" style="font-size: 11px; color: var(--muted);">
-            Разовые задачи и чек-листы: остаются выполненными в день закрытия и уходят в архив в другие дни
-          </div>
+          <div class="col-body" style="display: flex; flex-direction: column; gap: 10px;">
+            <div id="todosColumnSubtext" style="font-size: 11px; color: var(--muted);">
+              Разовые задачи и чек-листы: остаются выполненными в день закрытия и уходят в архив в другие дни
+            </div>
 
-          <!-- Archive Search Bar (Visible only in Archive mode) -->
-          <div id="todosArchiveFilterBar" class="hidden" style="display: flex; gap: 6px; align-items: center;">
-            <input id="todosArchiveSearchInput" type="text" oninput="renderTasksBoard()" placeholder="🔎 Поиск в архиве бэклога..." class="input-box" style="padding: 6px 9px; font-size: 12px;" />
-            <button type="button" onclick="toggleBacklogArchiveView()" class="btn-small" style="flex-shrink: 0;">← К активным</button>
-          </div>
+            <!-- Archive Search Bar (Visible only in Archive mode) -->
+            <div id="todosArchiveFilterBar" class="hidden" style="display: flex; gap: 6px; align-items: center;">
+              <input id="todosArchiveSearchInput" type="text" oninput="renderTasksBoard()" placeholder="🔎 Поиск в архиве бэклога..." class="input-box" style="padding: 6px 9px; font-size: 12px;" />
+              <button type="button" onclick="toggleBacklogArchiveView()" class="btn-small" style="flex-shrink: 0;">← К активным</button>
+            </div>
 
-          <div id="todosListContainer" class="task-list"></div>
+            <div id="todosListContainer" class="task-list"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -4539,9 +4628,12 @@
     }
 
     function renderTaskActionsBlock(task, idxInCol, totalInCol) {
+      const canCollapse = hasCollapsibleContent(task);
+      const isCollapsed = Boolean(uiCollapseState.tasks[task.id]);
       return `
         <div class="task-actions">
           <div class="task-actions-row">
+            ${canCollapse ? `<button type="button" onclick="toggleTaskCollapse('${task.id}', event)" class="icon-action-btn mono" title="${isCollapsed ? 'Развернуть содержимое' : 'Свернуть содержимое'}">${isCollapsed ? '▸' : '▾'}</button>` : ''}
             <span class="drag-handle mono" title="Перетащи мышкой или используй кнопки ↑↓ (#${idxInCol + 1})">⠿</span>
             <button type="button" onclick="openTaskModal('${task.type}', '${task.id}')" class="icon-action-btn" title="Редактировать задание">✎</button>
             <button type="button" onclick="deleteTask('${task.id}')" class="icon-action-btn del" title="Удалить">✕</button>
@@ -4597,8 +4689,8 @@
           const mins = getTaskMinutes(h);
           const todayCount = appState.events.filter(e => e.date === activeDate && e.taskId === h.id && e.direction === 'pos').length;
 
-          return `
-            <div class="task-item" draggable="true"
+         return `
+            <div class="task-item ${uiCollapseState.tasks[h.id] ? 'task-collapsed' : ''}" draggable="true"
               ondragstart="onTaskDragStart(event, '${h.id}')"
               ondragend="onTaskDragEnd(event)"
               ondragover="onTaskDragOver(event)"
@@ -4609,8 +4701,8 @@
                 ${(h.habitDir === 'both' || h.habitDir === 'neg') ? `<button type="button" onclick="triggerHabit('${h.id}', 'neg')" class="habit-btn minus" title="Срыв (-SLA HP)">−</button>` : ''}
               </div>
               <div class="task-body">
-                <div class="task-name">${h.title}</div>
-                ${h.note ? `<div style="font-size: 11px; color: var(--muted); margin-top: 2px;">${h.note}</div>` : ''}
+                <div class="task-name ${hasCollapsibleContent(h) ? 'task-name-toggle' : ''}" ${hasCollapsibleContent(h) ? `onclick="toggleTaskCollapse('${h.id}', event)" title="Кликни, чтобы свернуть/развернуть"` : ''}>${h.title}</div>
+                ${h.note ? `<div class="task-note" style="font-size: 11px; color: var(--muted); margin-top: 2px;">${h.note}</div>` : ''}
                 ${renderTaskChecklistBlock(h)}
                 <div class="task-meta">
                   <span class="badge ${getCategoryBadgeClass(h.category, 'badge-green')} mono">${cat.icon} ${cat.tag}</span>
@@ -4639,7 +4731,7 @@
           const schedLabel = d.schedule === 'weekdays' ? 'Будни' : d.schedule === 'weekends' ? 'Выходные' : 'Каждый день';
 
           return `
-            <div class="task-item ${isDone ? 'done-today' : ''}" draggable="true"
+            <div class="task-item ${isDone ? 'done-today' : ''} ${uiCollapseState.tasks[d.id] ? 'task-collapsed' : ''}" draggable="true"
               ondragstart="onTaskDragStart(event, '${d.id}')"
               ondragend="onTaskDragEnd(event)"
               ondragover="onTaskDragOver(event)"
@@ -4647,8 +4739,8 @@
               ondrop="onTaskDrop(event, '${d.id}')">
               <button type="button" onclick="toggleCheckTask('${d.id}')" class="check-btn ${isDone ? 'checked' : ''}">✓</button>
               <div class="task-body">
-                <div class="task-name">${d.title}</div>
-                ${d.note ? `<div style="font-size: 11px; color: var(--muted); margin-top: 2px;">${d.note}</div>` : ''}
+                <div class="task-name ${hasCollapsibleContent(d) ? 'task-name-toggle' : ''}" ${hasCollapsibleContent(d) ? `onclick="toggleTaskCollapse('${d.id}', event)" title="Кликни, чтобы свернуть/развернуть"` : ''}>${d.title}</div>
+                ${d.note ? `<div class="task-note" style="font-size: 11px; color: var(--muted); margin-top: 2px;">${d.note}</div>` : ''}
                 ${renderTaskChecklistBlock(d)}
                 <div class="task-meta">
                   <span class="badge ${getCategoryBadgeClass(d.category, 'badge-green')} mono">${cat.icon} ${cat.tag}</span>
@@ -4685,10 +4777,10 @@
             const doneIso = getTodoCompletionDate(t);
 
             return `
-              <div class="task-item done-today" style="opacity: 0.88;">
+              <div class="task-item done-today ${uiCollapseState.tasks[t.id] ? 'task-collapsed' : ''}" style="opacity: 0.88;">
                 <div class="task-body">
-                  <div class="task-name">${t.title}</div>
-                  ${t.note ? `<div style="font-size: 11px; color: var(--muted); margin-top: 2px;">${t.note}</div>` : ''}
+                  <div class="task-name ${hasCollapsibleContent(t) ? 'task-name-toggle' : ''}" ${hasCollapsibleContent(t) ? `onclick="toggleTaskCollapse('${t.id}', event)" title="Кликни, чтобы свернуть/развернуть"` : ''}>${t.title}</div>
+                  ${t.note ? `<div class="task-note" style="font-size: 11px; color: var(--muted); margin-top: 2px;">${t.note}</div>` : ''}
                   ${renderTaskChecklistBlock(t)}
                   <div class="task-meta">
                     <span class="badge badge-green mono">✓ Закрыто ${isoToRuDate(doneIso)}</span>
@@ -4736,7 +4828,7 @@
           const isDone = doneDate === activeDate;
 
           return `
-            <div class="task-item ${isDone ? 'done-today' : ''}" draggable="true"
+            <div class="task-item ${isDone ? 'done-today' : ''} ${uiCollapseState.tasks[t.id] ? 'task-collapsed' : ''}" draggable="true"
               ondragstart="onTaskDragStart(event, '${t.id}')"
               ondragend="onTaskDragEnd(event)"
               ondragover="onTaskDragOver(event)"
@@ -4744,8 +4836,8 @@
               ondrop="onTaskDrop(event, '${t.id}')">
               <button type="button" onclick="toggleCheckTask('${t.id}')" class="check-btn ${isDone ? 'checked' : ''}">✓</button>
               <div class="task-body">
-                <div class="task-name">${t.title}</div>
-                ${t.note ? `<div style="font-size: 11px; color: var(--muted); margin-top: 2px;">${t.note}</div>` : ''}
+                <div class="task-name ${hasCollapsibleContent(t) ? 'task-name-toggle' : ''}" ${hasCollapsibleContent(t) ? `onclick="toggleTaskCollapse('${t.id}', event)" title="Кликни, чтобы свернуть/развернуть"` : ''}>${t.title}</div>
+                ${t.note ? `<div class="task-note" style="font-size: 11px; color: var(--muted); margin-top: 2px;">${t.note}</div>` : ''}
                 ${renderTaskChecklistBlock(t)}
                 <div class="task-meta">
                   <span class="badge ${getCategoryBadgeClass(t.category, 'badge-purple')} mono">${cat.icon} ${cat.tag}</span>
@@ -6449,9 +6541,73 @@
       setShellWidth(saved, false);
     }
 
+   const UI_COLLAPSE_KEY = 'dc_habitica_ui_collapse_v1';
+    let uiCollapseState = { cols: {}, tasks: {} };
+
+    function loadUiCollapseState() {
+      try {
+        const raw = localStorage.getItem(UI_COLLAPSE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            uiCollapseState.cols = parsed.cols || {};
+            uiCollapseState.tasks = parsed.tasks || {};
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveUiCollapseState() {
+      try {
+        localStorage.setItem(UI_COLLAPSE_KEY, JSON.stringify(uiCollapseState));
+      } catch (e) {}
+    }
+
+    function applyCollapsedColumnsUI() {
+      ['habits', 'dailies', 'todos'].forEach(colKey => {
+        const colEl = document.getElementById(`col-${colKey}`);
+        const btnEl = document.getElementById(`colToggle-${colKey}`);
+        const isCol = Boolean(uiCollapseState.cols[colKey]);
+        if (colEl) colEl.classList.toggle('col-collapsed', isCol);
+        if (btnEl) {
+          btnEl.textContent = isCol ? '▸' : '▾';
+          btnEl.title = isCol ? 'Развернуть колонку' : 'Свернуть колонку';
+        }
+      });
+    }
+
+    function toggleBoardColumn(colKey, ev) {
+      if (ev) ev.stopPropagation();
+      uiCollapseState.cols[colKey] = !uiCollapseState.cols[colKey];
+      saveUiCollapseState();
+      applyCollapsedColumnsUI();
+    }
+
+    function onCollapsedColClick(ev, colKey) {
+      if (uiCollapseState.cols[colKey]) {
+        toggleBoardColumn(colKey, ev);
+      }
+    }
+
+    function hasCollapsibleContent(task) {
+      return Boolean(
+        (task && task.note && task.note.trim().length > 0) ||
+        (task && Array.isArray(task.checklist) && task.checklist.length > 0)
+      );
+    }
+
+    function toggleTaskCollapse(taskId, ev) {
+      if (ev) ev.stopPropagation();
+      uiCollapseState.tasks[taskId] = !uiCollapseState.tasks[taskId];
+      saveUiCollapseState();
+      renderTasksBoard();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       initShellWidth();
+      loadUiCollapseState();
+      applyCollapsedColumnsUI();
       loadCloudConfig();
       populateCloudInputs();
       switchTab('tasks');
