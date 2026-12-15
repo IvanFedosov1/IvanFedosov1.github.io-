@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-15T09:35:43.433Z",
+  "updatedAt": "2026-12-15T09:35:49.168Z",
   "activeDate": "2026-12-15",
   "weekendBuffer": true,
   "soundEnabled": true,
   "rpg": {
     "level": 9,
-    "xp": 185,
+    "xp": 271,
     "hp": 140,
-    "tflops": 1310,
+    "tflops": 1356,
     "sp": 5,
     "upgrades": {
       "up_k8s": 1,
@@ -24,7 +24,7 @@
     ]
   },
   "collection": {
-    "energyCores": 23,
+    "energyCores": 24,
     "equippedFamiliarId": "fam_python",
     "familiars": {
       "fam_rust": {
@@ -92,7 +92,7 @@
       "mp_diesel": 300,
       "mp_fiber": 450,
       "mp_hydro_tower": 900,
-      "mp_solar": 465,
+      "mp_solar": 525,
       "mp_radar": 0,
       "mp_nuclear": 0,
       "mp_lunar": 0
@@ -476,8 +476,10 @@
       "note": "",
       "posCount": 0,
       "negCount": 0,
-      "completedDates": [],
-      "completedDate": null,
+      "completedDates": [
+        "2026-12-15"
+      ],
+      "completedDate": "2026-12-15",
       "checklistResetDaily": false,
       "checklistDoneByDate": {},
       "checklist": [
@@ -489,7 +491,7 @@
         {
           "id": "chk_1796190587081_bsk",
           "text": "Механизм снятия с регистрации в плане обмена (общий с нет расхождений) автоматический или полу автоматический",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -1346,6 +1348,19 @@
       "tflops": 46,
       "direction": "pos",
       "time": "12:33"
+    },
+    {
+      "id": "ev_1797327346928_n0yq",
+      "date": "2026-12-15",
+      "taskId": "t_1796190593546",
+      "title": "Обмены с БП блок \"Можно создавать\"",
+      "category": "work",
+      "difficulty": "medium",
+      "minutes": 0,
+      "xp": 86,
+      "tflops": 46,
+      "direction": "pos",
+      "time": "12:35"
     }
   ]
 }
