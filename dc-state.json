@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T09:36:07.602Z",
+  "updatedAt": "2026-12-15T09:36:10.509Z",
   "activeDate": "2026-12-15",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -76,7 +76,8 @@
       "rel_satoshi": 2,
       "rel_apollo": 2,
       "rel_cherry": 2,
-      "rel_majorana": 1
+      "rel_majorana": 1,
+      "rel_google99": 1
     },
     "bonusMegaprojectMinutes": 0,
     "claimedMegaprojects": [
@@ -92,7 +93,7 @@
       "mp_diesel": 300,
       "mp_fiber": 450,
       "mp_hydro_tower": 900,
-      "mp_solar": 585,
+      "mp_solar": 645,
       "mp_radar": 0,
       "mp_nuclear": 0,
       "mp_lunar": 0
@@ -1365,7 +1366,7 @@
       "time": "12:35"
     },
     {
-      "id": "ev_1797327365369_69kw",
+      "id": "ev_1797327370409_ddeq",
       "date": "2026-12-15",
       "taskId": "t_1796190729372",
       "title": "Обмены с БП блок \"Нельзя создавать\"",
