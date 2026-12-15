@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T09:36:56.885Z",
+  "updatedAt": "2026-12-15T09:47:16.305Z",
   "activeDate": "2026-12-15",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -435,37 +435,6 @@
       "checklistDoneByDate": {}
     },
     {
-      "id": "t_1796190502391",
-      "type": "todo",
-      "title": "Обмены с БП блок \"Нет расхождений\"",
-      "category": "work",
-      "difficulty": "medium",
-      "minutes": 0,
-      "habitDir": "pos",
-      "schedule": "everyday",
-      "note": "",
-      "posCount": 0,
-      "negCount": 0,
-      "completedDates": [
-        "2026-12-15"
-      ],
-      "completedDate": "2026-12-15",
-      "checklistResetDaily": false,
-      "checklistDoneByDate": {},
-      "checklist": [
-        {
-          "id": "chk_1796190479424_opi",
-          "text": "Заполнить таблицу данными, продумать что нужно выводить",
-          "done": true
-        },
-        {
-          "id": "chk_1796190499439_rvf",
-          "text": "Сделать механизм снятия с учёта в плане обмена документов без расхождений",
-          "done": true
-        }
-      ]
-    },
-    {
       "id": "t_1796190593546",
       "type": "todo",
       "title": "Обмены с БП блок \"Можно создавать\"",
@@ -552,6 +521,37 @@
         {
           "id": "chk_1796296673692_iq5",
           "text": "Учитывать валюту в строках и в документе",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": "t_1796190502391",
+      "type": "todo",
+      "title": "Обмены с БП блок \"Нет расхождений\"",
+      "category": "work",
+      "difficulty": "medium",
+      "minutes": 0,
+      "habitDir": "pos",
+      "schedule": "everyday",
+      "note": "",
+      "posCount": 0,
+      "negCount": 0,
+      "completedDates": [
+        "2026-12-15"
+      ],
+      "completedDate": "2026-12-15",
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {},
+      "checklist": [
+        {
+          "id": "chk_1796190479424_opi",
+          "text": "Заполнить таблицу данными, продумать что нужно выводить",
+          "done": true
+        },
+        {
+          "id": "chk_1796190499439_rvf",
+          "text": "Сделать механизм снятия с учёта в плане обмена документов без расхождений",
           "done": true
         }
       ]
