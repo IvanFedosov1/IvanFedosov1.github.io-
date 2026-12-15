@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T09:47:40.183Z",
+  "updatedAt": "2026-12-15T09:47:43.752Z",
   "activeDate": "2026-12-15",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -435,42 +435,6 @@
       "checklistDoneByDate": {}
     },
     {
-      "id": "t_1796190836237",
-      "type": "todo",
-      "title": "Обмены с БП блок \"Есть расхождения\"",
-      "category": "work",
-      "difficulty": "medium",
-      "minutes": 0,
-      "habitDir": "pos",
-      "schedule": "everyday",
-      "note": "",
-      "posCount": 0,
-      "negCount": 0,
-      "completedDates": [
-        "2026-12-15"
-      ],
-      "completedDate": "2026-12-15",
-      "checklistResetDaily": false,
-      "checklistDoneByDate": {},
-      "checklist": [
-        {
-          "id": "chk_1796190813471_uy4",
-          "text": "Нужна удобная форма просмотра расхождений с переходом к документу для исправления",
-          "done": true
-        },
-        {
-          "id": "chk_1796190828993_2x1",
-          "text": "Заполнить саму таблицу данными визуальными",
-          "done": true
-        },
-        {
-          "id": "chk_1796296673692_iq5",
-          "text": "Учитывать валюту в строках и в документе",
-          "done": true
-        }
-      ]
-    },
-    {
       "id": "t_1796117416436",
       "type": "todo",
       "title": "Проект обмены с бухгалтерией общие заметки",
@@ -550,6 +514,42 @@
           "id": "chk_1796561358016_rvj",
           "text": "Цифровой цирк",
           "done": false
+        }
+      ]
+    },
+    {
+      "id": "t_1796190836237",
+      "type": "todo",
+      "title": "Обмены с БП блок \"Есть расхождения\"",
+      "category": "work",
+      "difficulty": "medium",
+      "minutes": 0,
+      "habitDir": "pos",
+      "schedule": "everyday",
+      "note": "",
+      "posCount": 0,
+      "negCount": 0,
+      "completedDates": [
+        "2026-12-15"
+      ],
+      "completedDate": "2026-12-15",
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {},
+      "checklist": [
+        {
+          "id": "chk_1796190813471_uy4",
+          "text": "Нужна удобная форма просмотра расхождений с переходом к документу для исправления",
+          "done": true
+        },
+        {
+          "id": "chk_1796190828993_2x1",
+          "text": "Заполнить саму таблицу данными визуальными",
+          "done": true
+        },
+        {
+          "id": "chk_1796296673692_iq5",
+          "text": "Учитывать валюту в строках и в документе",
+          "done": true
         }
       ]
     },
