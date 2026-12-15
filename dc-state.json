@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T09:47:25.949Z",
+  "updatedAt": "2026-12-15T09:47:28.238Z",
   "activeDate": "2026-12-15",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -435,37 +435,6 @@
       "checklistDoneByDate": {}
     },
     {
-      "id": "t_1796190593546",
-      "type": "todo",
-      "title": "Обмены с БП блок \"Можно создавать\"",
-      "category": "work",
-      "difficulty": "medium",
-      "minutes": 0,
-      "habitDir": "pos",
-      "schedule": "everyday",
-      "note": "",
-      "posCount": 0,
-      "negCount": 0,
-      "completedDates": [
-        "2026-12-15"
-      ],
-      "completedDate": "2026-12-15",
-      "checklistResetDaily": false,
-      "checklistDoneByDate": {},
-      "checklist": [
-        {
-          "id": "chk_1796190549576_dxp",
-          "text": "Заполнить таблицу визуальными данными",
-          "done": true
-        },
-        {
-          "id": "chk_1796190587081_bsk",
-          "text": "Механизм снятия с регистрации в плане обмена (общий с нет расхождений) автоматический или полу автоматический",
-          "done": true
-        }
-      ]
-    },
-    {
       "id": "t_1796190836237",
       "type": "todo",
       "title": "Обмены с БП блок \"Есть расхождения\"",
@@ -579,6 +548,37 @@
           "id": "chk_1796561358016_rvj",
           "text": "Цифровой цирк",
           "done": false
+        }
+      ]
+    },
+    {
+      "id": "t_1796190593546",
+      "type": "todo",
+      "title": "Обмены с БП блок \"Можно создавать\"",
+      "category": "work",
+      "difficulty": "medium",
+      "minutes": 0,
+      "habitDir": "pos",
+      "schedule": "everyday",
+      "note": "",
+      "posCount": 0,
+      "negCount": 0,
+      "completedDates": [
+        "2026-12-15"
+      ],
+      "completedDate": "2026-12-15",
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {},
+      "checklist": [
+        {
+          "id": "chk_1796190549576_dxp",
+          "text": "Заполнить таблицу визуальными данными",
+          "done": true
+        },
+        {
+          "id": "chk_1796190587081_bsk",
+          "text": "Механизм снятия с регистрации в плане обмена (общий с нет расхождений) автоматический или полу автоматический",
+          "done": true
         }
       ]
     },
