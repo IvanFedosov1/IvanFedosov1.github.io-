@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T09:47:22.347Z",
+  "updatedAt": "2026-12-15T09:47:25.949Z",
   "activeDate": "2026-12-15",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -466,32 +466,6 @@
       ]
     },
     {
-      "id": "t_1796190729372",
-      "type": "todo",
-      "title": "Обмены с БП блок \"Нельзя создавать\"",
-      "category": "work",
-      "difficulty": "medium",
-      "minutes": 0,
-      "habitDir": "pos",
-      "schedule": "everyday",
-      "note": "",
-      "posCount": 0,
-      "negCount": 0,
-      "completedDates": [
-        "2026-12-15"
-      ],
-      "completedDate": "2026-12-15",
-      "checklistResetDaily": false,
-      "checklistDoneByDate": {},
-      "checklist": [
-        {
-          "id": "chk_1796190671680_vpu",
-          "text": "Нужен механизм для ручного сопоставления реквизитов которым не нашёлся аналог в БП с записью в регистр как сейчас с номенклатурой",
-          "done": true
-        }
-      ]
-    },
-    {
       "id": "t_1796190836237",
       "type": "todo",
       "title": "Обмены с БП блок \"Есть расхождения\"",
@@ -605,6 +579,32 @@
           "id": "chk_1796561358016_rvj",
           "text": "Цифровой цирк",
           "done": false
+        }
+      ]
+    },
+    {
+      "id": "t_1796190729372",
+      "type": "todo",
+      "title": "Обмены с БП блок \"Нельзя создавать\"",
+      "category": "work",
+      "difficulty": "medium",
+      "minutes": 0,
+      "habitDir": "pos",
+      "schedule": "everyday",
+      "note": "",
+      "posCount": 0,
+      "negCount": 0,
+      "completedDates": [
+        "2026-12-15"
+      ],
+      "completedDate": "2026-12-15",
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {},
+      "checklist": [
+        {
+          "id": "chk_1796190671680_vpu",
+          "text": "Нужен механизм для ручного сопоставления реквизитов которым не нашёлся аналог в БП с записью в регистр как сейчас с номенклатурой",
+          "done": true
         }
       ]
     },
