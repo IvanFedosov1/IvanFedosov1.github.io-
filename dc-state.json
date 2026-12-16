@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T09:35:13.131Z",
+  "updatedAt": "2026-12-16T12:28:20.828Z",
   "activeDate": "2026-12-16",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -380,6 +380,11 @@
         {
           "id": "chk_1797413710564_0yp",
           "text": "Escape from dukov",
+          "done": false
+        },
+        {
+          "id": "chk_1797424093200_ren",
+          "text": "void war",
           "done": false
         }
       ]
@@ -1339,6 +1344,19 @@
       "time": "15:55"
     },
     {
+      "id": "ev_1796905737443_ynq7",
+      "date": "2026-12-09",
+      "taskId": "t_1796709838223",
+      "title": "Походить на орбитреке",
+      "category": "cooling",
+      "difficulty": "medium",
+      "minutes": 45,
+      "xp": 48,
+      "tflops": 44,
+      "direction": "pos",
+      "time": "15:28"
+    },
+    {
       "id": "ev_1796905698203_gbr3",
       "date": "2026-12-10",
       "taskId": "t_hab_60",
@@ -1378,8 +1396,8 @@
       "time": "15:28"
     },
     {
-      "id": "ev_1796905737443_ynq7",
-      "date": "2026-12-09",
+      "id": "ev_1797328184792_cx1w",
+      "date": "2026-12-14",
       "taskId": "t_1796709838223",
       "title": "Походить на орбитреке",
       "category": "cooling",
@@ -1388,7 +1406,7 @@
       "xp": 48,
       "tflops": 44,
       "direction": "pos",
-      "time": "15:28"
+      "time": "12:49"
     },
     {
       "id": "ev_1797327189678_a1mh",
@@ -1441,19 +1459,6 @@
       "tflops": 46,
       "direction": "pos",
       "time": "12:47"
-    },
-    {
-      "id": "ev_1797328184792_cx1w",
-      "date": "2026-12-14",
-      "taskId": "t_1796709838223",
-      "title": "Походить на орбитреке",
-      "category": "cooling",
-      "difficulty": "medium",
-      "minutes": 45,
-      "xp": 48,
-      "tflops": 44,
-      "direction": "pos",
-      "time": "12:49"
     }
   ]
 }
