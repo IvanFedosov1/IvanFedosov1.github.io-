@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:17:51.783Z",
+  "updatedAt": "2026-12-16T05:18:32.539Z",
   "activeDate": "2026-12-16",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -365,6 +365,16 @@
         {
           "id": "chk_1797398241262_1gt",
           "text": "The blood of dawnwalker",
+          "done": false
+        },
+        {
+          "id": "chk_1797398288357_ogz",
+          "text": "Norland",
+          "done": false
+        },
+        {
+          "id": "chk_1797398305076_9j3",
+          "text": "DataCenter Tycoon",
           "done": false
         }
       ]
