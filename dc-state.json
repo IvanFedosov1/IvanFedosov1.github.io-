@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:17:24.939Z",
+  "updatedAt": "2026-12-16T05:17:51.783Z",
   "activeDate": "2026-12-16",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -346,6 +346,30 @@
       "checklistDoneByDate": {}
     },
     {
+      "id": "t_1797398242478",
+      "type": "todo",
+      "title": "Беклог игр",
+      "category": "cat_1797398215780",
+      "difficulty": "trivial",
+      "minutes": 0,
+      "habitDir": "pos",
+      "schedule": "everyday",
+      "note": "",
+      "posCount": 0,
+      "negCount": 0,
+      "completedDates": [],
+      "completedDate": null,
+      "checklistResetDaily": false,
+      "checklistDoneByDate": {},
+      "checklist": [
+        {
+          "id": "chk_1797398241262_1gt",
+          "text": "The blood of dawnwalker",
+          "done": false
+        }
+      ]
+    },
+    {
       "id": "t_1794486237959",
       "type": "todo",
       "title": "Задача с чего начать сегодня",
@@ -668,30 +692,6 @@
       "checklistResetDaily": false,
       "checklistDoneByDate": {},
       "checklist": []
-    },
-    {
-      "id": "t_1797398242478",
-      "type": "todo",
-      "title": "Беклог игр",
-      "category": "work",
-      "difficulty": "medium",
-      "minutes": 0,
-      "habitDir": "pos",
-      "schedule": "everyday",
-      "note": "",
-      "posCount": 0,
-      "negCount": 0,
-      "completedDates": [],
-      "completedDate": null,
-      "checklistResetDaily": false,
-      "checklistDoneByDate": {},
-      "checklist": [
-        {
-          "id": "chk_1797398241262_1gt",
-          "text": "The blood of dawnwalker",
-          "done": false
-        }
-      ]
     }
   ],
   "customStreaks": [
