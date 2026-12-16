@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:15:33.413Z",
+  "updatedAt": "2026-12-16T05:16:58.227Z",
   "activeDate": "2026-12-16",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -114,6 +114,15 @@
       "id": "cat_1794473968438",
       "tag": "#Правильное питание",
       "icon": "🏠",
+      "theme": "amber",
+      "color": "#F59E0B",
+      "isCooling": false,
+      "builtin": false
+    },
+    {
+      "id": "cat_1797398215780",
+      "tag": "#Игры",
+      "icon": "🎮",
       "theme": "amber",
       "color": "#F59E0B",
       "isCooling": false,
