@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T06:29:54.545Z",
+  "updatedAt": "2026-12-16T09:35:13.131Z",
   "activeDate": "2026-12-16",
   "weekendBuffer": true,
   "soundEnabled": true,
@@ -375,6 +375,11 @@
         {
           "id": "chk_1797398305076_9j3",
           "text": "DataCenter Tycoon",
+          "done": false
+        },
+        {
+          "id": "chk_1797413710564_0yp",
+          "text": "Escape from dukov",
           "done": false
         }
       ]
